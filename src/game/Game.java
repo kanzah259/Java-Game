@@ -36,10 +36,9 @@ public class Game {
         platform1.setPosition(new Vec2(-8, -4f));
 
         //make a character (with an overlaid image)
-        Shape studentShape = new BoxShape(1,2);
-        DynamicBody student = new DynamicBody(world, studentShape);
-        student.setPosition(new Vec2(4,-5));
-        student.addImage(new BodyImage("data/student.png", 4));
+
+        Fugitive fugitive = new Fugitive(world);
+        fugitive.setPosition(new Vec2(4,-5));
 
 
         //3. make a view to look into the game world
@@ -67,7 +66,7 @@ public class Game {
         frame.setVisible(true);
 
         //optional: uncomment this to make a debugging view
-         JFrame debugView = new DebugViewer(world, 500, 500);
+        JFrame debugView = new DebugViewer(world, 500, 500);
 
         // start our game world simulation!
         world.start();
