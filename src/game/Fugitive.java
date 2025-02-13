@@ -6,10 +6,25 @@ public class Fugitive extends DynamicBody {
 
     private static final Shape fugitiveShape = new BoxShape(1, 2);
 
-    private static final BodyImage fugitiveImage = new BodyImage("data/cyberpunk-street.png", 4);
+    private static final BodyImage fugitiveImage = new BodyImage("data/1 Biker/Biker_idle.png", 4);
+
+    private int credits;
 
     public Fugitive(World w) { //this wont have any shape attached to it
         super(w, fugitiveShape); //calls methods of parents class
         addImage(fugitiveImage); //addImage is a method inside body
+        credits = 0;
+    }
+
+    public int getCredits() {
+        return credits;
+    }
+
+    public void setCredits(int credits) {
+        this.credits = credits;
+    }
+
+    public void incrementCredits() {
+        credits++;
     }
 }
