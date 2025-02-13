@@ -10,7 +10,6 @@ public class GameView extends UserView {
 
     private Image background;
 
-
     public GameView(GameWorld world, int width, int height) {
         super(world, width, height);
         background = new ImageIcon("data/cyberpunk-street.png").getImage();

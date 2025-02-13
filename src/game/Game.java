@@ -24,8 +24,6 @@ public class Game {
         GameWorld world = new GameWorld();
 
 
-
-
         //3. make a view to look into the game world
         GameView view = new GameView(world, 500, 500);
 

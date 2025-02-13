@@ -25,5 +25,10 @@ public class GameWorld extends World {
 
         Fugitive fugitive = new Fugitive(this);
         fugitive.setPosition(new Vec2(4,-5));
+
+        //make enemy (with an overlaid image)
+
+        Enemy enemy = new Enemy(this);
+        enemy.setPosition(new Vec2(4,-5));
     }
 }
