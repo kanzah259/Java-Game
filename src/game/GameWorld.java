@@ -30,5 +30,10 @@ public class GameWorld extends World {
 
         Enemy enemy = new Enemy(this);
         enemy.setPosition(new Vec2(4,-5));
+
+        //make CyberGuard (with an overlaid image)
+
+        CyberGuard cyberGuard = new CyberGuard(this);
+        cyberGuard.setPosition(new Vec2(2,-5));
     }
 }
