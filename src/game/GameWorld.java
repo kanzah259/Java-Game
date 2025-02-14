@@ -35,5 +35,10 @@ public class GameWorld extends World {
 
         CyberGuard cyberGuard = new CyberGuard(this);
         cyberGuard.setPosition(new Vec2(2,-5));
+
+        //make Drone (with an overlaid image)
+
+        Drone drone = new Drone(this);
+        drone.setPosition(new Vec2(7,-5));
     }
 }
