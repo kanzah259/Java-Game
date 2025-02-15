@@ -40,5 +40,10 @@ public class GameWorld extends World {
 
         Drone drone = new Drone(this);
         drone.setPosition(new Vec2(7,-5));
+
+        //make CyberBeetle (with an overlaid image)
+
+        CyberBeetle cyberBeetle = new CyberBeetle(this);
+        cyberBeetle.setPosition(new Vec2(7,-5));
     }
 }

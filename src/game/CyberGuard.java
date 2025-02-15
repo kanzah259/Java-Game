@@ -15,5 +15,4 @@ public class CyberGuard extends Enemy {
         super(w, cyberGuardShape);
         addImage(cyberGuardImage);
     }
-
 }

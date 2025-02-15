@@ -12,7 +12,8 @@ public class Drone extends Enemy {
     private static final BodyImage droneImage = new BodyImage("data/Drone/Drone.png", 4);
 
     public Drone(World w) {
-        super(w);
+        super(w, droneShape);
+        addImage(droneImage);
     }
 
     public Drone(World w, Shape s) {
