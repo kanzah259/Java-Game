@@ -16,7 +16,7 @@ public class CyberBeetle extends Enemy {
         addImage(cyberBeetleImage);
     }
 
-    public CyberBeetle(World w, Shape s) {
-        super(w, s);
-    }
+//    public CyberBeetle(World w, Shape s) {
+//        super(w, s);
+//    } don't need this extra constructor
 }

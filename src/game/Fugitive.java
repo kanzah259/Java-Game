@@ -2,7 +2,7 @@ package game;
 
 import city.cs.engine.*;
 
-public class Fugitive extends DynamicBody {
+public class Fugitive extends Walker {
 
     private static final Shape fugitiveShape = new BoxShape(1, 2);
 

@@ -12,7 +12,7 @@ public class GameView extends UserView {
 
     public GameView(GameWorld world, int width, int height) {
         super(world, width, height);
-        background = new ImageIcon("data/cyberpunk-street.png").getImage();
+        background = new ImageIcon("data/rooftop-view-of-night-cityscape.jpg").getImage();
     }
 
     @Override //this will warn you if paintBackground method is actually in the superclass, if it's not then it will throw an error

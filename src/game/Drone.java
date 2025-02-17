@@ -16,7 +16,7 @@ public class Drone extends Enemy {
         addImage(droneImage);
     }
 
-    public Drone(World w, Shape s) {
-        super(w, s);
-    }
+//    public Drone(World w, Shape s) {
+//        super(w, s);
+//    } dont need this extra constructor
 }

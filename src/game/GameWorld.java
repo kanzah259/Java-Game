@@ -8,6 +8,8 @@ import org.jbox2d.common.Vec2;
 
 public class GameWorld extends World {
 
+    private Fugitive fugitive;
+
     public GameWorld(){
         //2. populate it with bodies (ex: platforms, collectibles, characters)
 
@@ -23,7 +25,7 @@ public class GameWorld extends World {
 
         //make a character (with an overlaid image)
 
-        Fugitive fugitive = new Fugitive(this);
+        fugitive = new Fugitive(this);
         fugitive.setPosition(new Vec2(4,-5));
 
         //make enemy (with an overlaid image)
@@ -45,5 +47,9 @@ public class GameWorld extends World {
 
         CyberBeetle cyberBeetle = new CyberBeetle(this);
         cyberBeetle.setPosition(new Vec2(7,-5));
+    }
+
+    public Fugitive getFugitive() {
+        return fugitive;
     }
 }
