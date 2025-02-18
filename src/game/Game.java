@@ -30,6 +30,7 @@ public class Game {
         FugitiveController controller = new FugitiveController(world.getFugitive());
         GiveFocus fc = new GiveFocus();
         view.addMouseListener(fc);
+        view.addKeyListener(controller);
 
         //optional: draw a 1-metre grid over the view
         // view.setGridResolution(1);
