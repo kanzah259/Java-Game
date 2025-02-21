@@ -1,5 +1,7 @@
 package game;
 
+import city.cs.engine.BodyImage;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
@@ -20,16 +22,34 @@ public class FugitiveController implements KeyListener {
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
         // other key commands omitted
-        if (code == KeyEvent.VK_1) {
+        if (code == KeyEvent.VK_A) {
             fugitive.startWalking(-5);
-        } else if (code == KeyEvent.VK_2) {
+        } else if (code == KeyEvent.VK_D) {
             fugitive.startWalking(5);
+        } else if (code == KeyEvent.VK_3) {
+            fugitive.startWalking(10); //run right
+        } else if (code == KeyEvent.VK_4) {
+            fugitive.startWalking(-10); //run left
+        } else if (code == KeyEvent.VK_5) {
+            fugitive.jump(5); //jump
+        } else if (code == KeyEvent.VK_6) {
+            fugitive.jump(10); //double jump
+        } else if (code == KeyEvent.VK_SPACE) {
+            fugitive.removeAllImages();
+            fugitive.addImage(new BodyImage("data/ezgif.com-animated-gif-maker.gif", 4));
         }
+
     }
 
 
     @Override
     public void keyReleased(KeyEvent e) {
 
+        int code = e.getKeyCode();
+        // other key commands omitted
+        if (code == KeyEvent.VK_1) {
+            fugitive.stopWalking();
+        }
+        fugitive.stopWalking();
     }
 }
