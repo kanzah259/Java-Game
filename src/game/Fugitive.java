@@ -6,7 +6,7 @@ public class Fugitive extends Walker {
 
     private static final Shape fugitiveShape = new BoxShape(1, 2);
 
-    private static final BodyImage fugitiveImage = new BodyImage("data/3 Cyborg/Cyborg_idle.png", 4);
+    private static final BodyImage fugitiveImage = new BodyImage("data/Cyborg_idle_cut.png", 4);
 
     private int credits;
 

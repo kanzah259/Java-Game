@@ -30,13 +30,13 @@ public class FugitiveController implements KeyListener {
             fugitive.startWalking(10); //run right
         } else if (code == KeyEvent.VK_4) {
             fugitive.startWalking(-10); //run left
-        } else if (code == KeyEvent.VK_5) {
+        } else if (code == KeyEvent.VK_W) {
             fugitive.jump(5); //jump
         } else if (code == KeyEvent.VK_6) {
             fugitive.jump(10); //double jump
         } else if (code == KeyEvent.VK_SPACE) {
             fugitive.removeAllImages();
-            fugitive.addImage(new BodyImage("data/ezgif.com-animated-gif-maker.gif", 4));
+            fugitive.addImage(new BodyImage("data/Cyborg_punch.gif", 4));
         }
 
     }
@@ -51,5 +51,11 @@ public class FugitiveController implements KeyListener {
             fugitive.stopWalking();
         }
         fugitive.stopWalking();
+
+        if (code == KeyEvent.VK_SPACE) {
+            fugitive.removeAllImages();
+            fugitive.addImage(new BodyImage("data/Cyborg_idle_cut.png", 4));
+            //HAVE TO HOLD SPACE FOR THE PUNCH TO HAPPEN, IT SHOULD BE JUST KEYPRESSED THO?!?!
+        }
     }
 }

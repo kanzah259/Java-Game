@@ -35,6 +35,8 @@ public class Game {
         //optional: draw a 1-metre grid over the view
         // view.setGridResolution(1);
 
+        MouseHandler mouseHandler = new MouseHandler(world, view);
+        view.addMouseListener(mouseHandler);
 
         //4. create a Java window (frame) and add the game
         //   view to it
