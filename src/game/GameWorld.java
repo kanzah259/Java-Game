@@ -54,6 +54,9 @@ public class GameWorld extends World {
         Gem gem = new Gem(this);
         gem.putOn(platform1);
 
+        Potion potion = new Potion(this);
+        potion.putOn(platform1);
+
     }
 
 
