@@ -1,0 +1,21 @@
+package game;
+
+import city.cs.engine.CollisionEvent;
+import city.cs.engine.CollisionListener;
+
+public class FugitiveCollisions implements CollisionListener {
+    private Fugitive fugitive;
+    public FugitiveCollisions(Fugitive fugitive) {
+        this.fugitive = fugitive;
+    }
+    @Override
+    public void collide(CollisionEvent e) {
+        if (e.getOtherBody() instanceof Gem) {
+            fugitive.setCredits(fugitive.getCredits()+1);
+            e.getOtherBody().destroy();
+//        } else if (e.getOtherBody() instanceof Orange)
+//            fugitive.decreaseLives();
+//        e.getOtherBody().destroy();
+    }
+}
+}

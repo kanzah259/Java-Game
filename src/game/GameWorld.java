@@ -27,6 +27,8 @@ public class GameWorld extends World {
 
         fugitive = new Fugitive(this);
         fugitive.setPosition(new Vec2(4,-5));
+        FugitiveCollisions pickup = new FugitiveCollisions(fugitive);
+        fugitive.addCollisionListener(pickup);
 
         //make enemy (with an overlaid image)
 
@@ -47,7 +49,14 @@ public class GameWorld extends World {
 
         CyberBeetle cyberBeetle = new CyberBeetle(this);
         cyberBeetle.setPosition(new Vec2(7,-5));
+
+        //add Gem
+        Gem gem = new Gem(this);
+        gem.putOn(platform1);
+
     }
+
+
 
     public Fugitive getFugitive() {
         return fugitive;
