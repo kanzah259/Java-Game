@@ -3,6 +3,8 @@ package game;
 import city.cs.engine.CollisionEvent;
 import city.cs.engine.CollisionListener;
 
+import java.awt.*;
+
 public class FugitiveCollisions implements CollisionListener {
     private Fugitive fugitive;
 
@@ -15,9 +17,13 @@ public class FugitiveCollisions implements CollisionListener {
         if (e.getOtherBody() instanceof Gem) {
             fugitive.setCredits(fugitive.getCredits() + 1);
             e.getOtherBody().destroy();
-//        } else if (e.getOtherBody() instanceof Potion)
-//            fugitive.decreaseLives();
-//        e.getOtherBody().destroy();
+        } else if (e.getOtherBody() instanceof Potion) {
+            fugitive.decreaseLives();
+            e.getOtherBody().destroy();
+        } else if (e.getOtherBody() instanceof Enemy) {
+            fugitive.decreaseLives();
+            fugitive.setFillColor(Color.red);
         }
     }
-}
+    }
+

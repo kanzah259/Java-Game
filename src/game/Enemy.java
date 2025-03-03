@@ -2,7 +2,7 @@ package game;
 
 import city.cs.engine.*;
 
-public class Enemy extends DynamicBody {
+public class Enemy extends Walker {
 
     private static final Shape enemyShape = new BoxShape(1, 2);
 
@@ -16,5 +16,6 @@ public class Enemy extends DynamicBody {
     public Enemy(World w, Shape s){
         super(w, s);
     }
+
 
 }

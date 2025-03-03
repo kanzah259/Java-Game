@@ -1,6 +1,7 @@
 package game;
 
 import city.cs.engine.BodyImage;
+import city.cs.engine.AttachedImage;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -23,16 +24,17 @@ public class FugitiveController implements KeyListener {
         int code = e.getKeyCode();
         // other key commands omitted
         if (code == KeyEvent.VK_A) {
-            fugitive.startWalking(-5);
+            fugitive.startWalking(-5); //walk left
+//            fugitive.addImage((BodyImage) fugitive.getImages()); How do I flip it horizontally?
         } else if (code == KeyEvent.VK_D) {
-            fugitive.startWalking(5);
-        } else if (code == KeyEvent.VK_3) {
+            fugitive.startWalking(5); //walk right
+        } else if (code == KeyEvent.VK_2) {
             fugitive.startWalking(10); //run right
-        } else if (code == KeyEvent.VK_4) {
+        } else if (code == KeyEvent.VK_1) {
             fugitive.startWalking(-10); //run left
         } else if (code == KeyEvent.VK_W) {
             fugitive.jump(5); //jump
-        } else if (code == KeyEvent.VK_6) {
+        } else if (code == KeyEvent.VK_Q) {
             fugitive.jump(10); //double jump
         } else if (code == KeyEvent.VK_SPACE) {
             fugitive.removeAllImages();
@@ -40,7 +42,6 @@ public class FugitiveController implements KeyListener {
         }
 
     }
-
 
     @Override
     public void keyReleased(KeyEvent e) {

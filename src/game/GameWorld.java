@@ -33,7 +33,7 @@ public class GameWorld extends World {
         //make enemy (with an overlaid image)
 
         Enemy enemy = new Enemy(this);
-        enemy.setPosition(new Vec2(4,-5));
+        enemy.setPosition(new Vec2(1,-5));
 
         //make CyberGuard (with an overlaid image)
 
@@ -54,11 +54,11 @@ public class GameWorld extends World {
         Gem gem = new Gem(this);
         gem.putOn(platform1);
 
+        //add Potion
         Potion potion = new Potion(this);
         potion.putOn(platform1);
 
     }
-
 
 
     public Fugitive getFugitive() {
