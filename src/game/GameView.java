@@ -18,7 +18,7 @@ public class GameView extends UserView implements ActionListener {
 
     public GameView(GameWorld world, int width, int height, Fugitive fugitive) {
         super(world, width, height);
-        background = new ImageIcon("data/rooftop-view-of-night-cityscape.jpg").getImage();
+        background = new ImageIcon("data/background_night_city.jpg").getImage();
         this.fugitive = fugitive;
 
         timerCounter = 100;

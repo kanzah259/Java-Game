@@ -25,7 +25,7 @@ public class Game {
 
 
         //3. make a view to look into the game world
-        GameView view = new GameView(world, 500, 500, world.getFugitive());
+        GameView view = new GameView(world, 650, 500, world.getFugitive());
 
         FugitiveController controller = new FugitiveController(world.getFugitive());
         GiveFocus fc = new GiveFocus();
