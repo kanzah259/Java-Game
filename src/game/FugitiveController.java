@@ -56,7 +56,6 @@ public class FugitiveController implements KeyListener {
         if (code == KeyEvent.VK_SPACE) {
             fugitive.removeAllImages();
             fugitive.addImage(new BodyImage("data/Cyborg_idle_cut.png", 4));
-            //HAVE TO HOLD SPACE FOR THE PUNCH TO HAPPEN, IT SHOULD BE JUST KEYPRESSED THO?!?!
         }
     }
 }

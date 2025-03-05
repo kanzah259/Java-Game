@@ -24,6 +24,12 @@ public class FugitiveCollisions implements CollisionListener {
             fugitive.decreaseLives();
 //            e.getOtherBody().destroy();
             fugitive.setFillColor(Color.red);
+        } else if (e.getOtherBody() instanceof Ammo) {
+            fugitive.setAmmo(fugitive.getAmmo() + 1);
+            e.getOtherBody().destroy();
+        } else if (e.getOtherBody() instanceof HealthPack) {
+            fugitive.increaseLives();
+            e.getOtherBody().destroy();
         }
     }
     }

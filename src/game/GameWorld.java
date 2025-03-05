@@ -61,6 +61,14 @@ public class GameWorld extends World {
         Potion potion = new Potion(this);
         potion.putOn(platform1);
 
+        //add ammo
+        Ammo ammo = new Ammo(this);
+        ammo.putOn(platform1);
+
+        //add Health Pack
+        HealthPack healthPack = new HealthPack(this);
+        healthPack.putOn(platform1);
+
     }
 
 

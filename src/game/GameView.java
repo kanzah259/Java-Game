@@ -18,6 +18,8 @@ public class GameView extends UserView implements ActionListener, StepListener {
     private Fugitive fugitive;
 
     private int timerCounter;
+    private int gemCounter;
+    private int ammoCounter;
 
     public GameView(GameWorld world, int width, int height, Fugitive fugitive) {
         super(world, width, height);
@@ -31,8 +33,10 @@ public class GameView extends UserView implements ActionListener, StepListener {
         Timer timer = new Timer(1000, this);
         timer.setInitialDelay(100);
         timer.start();
-    }
 
+//        gemCounter = 0;
+//        ammoCounter = 0;
+    }
 
 
     @Override //this will warn you if paintBackground method is actually in the superclass, if it's not then it will throw an error
@@ -50,11 +54,13 @@ public class GameView extends UserView implements ActionListener, StepListener {
     @Override
     protected void paintForeground(Graphics2D g) {
         g.setColor(Color.WHITE);
-        g.setFont(new Font("serif", Font.BOLD, 20));
-        g.drawString("Credits: "+fugitive.getCredits(), 380, 50);
-        g.drawString("Lives: "+fugitive.getLives(), 380, 70);
-        g.drawString("Timer: "+timerCounter, 380, 90);
-       // g.drawString("Gems: "+gemCounter, 380, 110);
+        g.setFont(new Font("cyberpunk", Font.BOLD, 20));
+        g.drawString("Credits: "+fugitive.getCredits(), 60, 40);
+        g.drawString("Lives: "+fugitive.getLives(), 60, 70);
+        g.drawString("Timer: "+timerCounter, 850, 40);
+        g.drawString("Gems: "+gemCounter, 60, 100);
+        g.drawString("Ammo: "+fugitive.getAmmo(), 60, 130);
+        g.drawString("Escape the Mega City!", (getWidth()/2), 40 );
     }
 
     public void actionPerformed(ActionEvent e) {

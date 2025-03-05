@@ -10,12 +10,16 @@ public class Fugitive extends Walker {
 
     private int credits;
     private int lives;
+    private int gems;
+    private int ammo;
 
     public Fugitive(World w) { //this won't have any shape attached to it
         super(w, fugitiveShape); //calls methods of parents class
         addImage(fugitiveImage); //addImage is a method inside body
         credits = 0;
         lives = 3;
+        gems = 0;
+        ammo = 0;
     }
 
     public int getCredits() {
@@ -24,10 +28,6 @@ public class Fugitive extends Walker {
 
     public void setCredits(int credits) {
         this.credits = credits;
-    }
-
-    public void incrementCredits() {
-        credits++;
     }
 
     public int getLives() {
@@ -39,5 +39,30 @@ public class Fugitive extends Walker {
         if (lives == -1) {
             System.exit(0);
         }
+    }
+
+    public void increaseLives() {
+        this.lives++;
+
+    }
+
+    public int getGems() {
+        return gems;
+    }
+
+    public int getAmmo() {
+        return ammo;
+    }
+
+    public void incrementAmmo() {
+        ammo++;
+    }
+
+    public void setAmmo(int ammo) {
+        this.ammo = ammo;
+    }
+
+    public void setGems(int gems) {
+        this.gems = gems;
     }
 }
