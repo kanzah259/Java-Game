@@ -1,16 +1,19 @@
 package game;
 
+import city.cs.engine.StepEvent;
+import city.cs.engine.StepListener;
 import city.cs.engine.UserView;
 import city.cs.engine.World;
+import org.jbox2d.common.Vec2;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class GameView extends UserView implements ActionListener {
+public class GameView extends UserView implements ActionListener, StepListener {
 
-    private Image background;
+    private Image background, ground;
 
     private Fugitive fugitive;
 
@@ -19,9 +22,12 @@ public class GameView extends UserView implements ActionListener {
     public GameView(GameWorld world, int width, int height, Fugitive fugitive) {
         super(world, width, height);
         background = new ImageIcon("data/background_night_city.jpg").getImage();
-        this.fugitive = fugitive;
+        ground = new ImageIcon("data/ground-platform-pink2.png").getImage();
+//        this.fugitive = fugitive;
+        this.fugitive = world.getFugitive();
+        world.addStepListener(this);
 
-        timerCounter = 100;
+        timerCounter = 1000;
         Timer timer = new Timer(1000, this);
         timer.setInitialDelay(100);
         timer.start();
@@ -31,7 +37,14 @@ public class GameView extends UserView implements ActionListener {
 
     @Override //this will warn you if paintBackground method is actually in the superclass, if it's not then it will throw an error
     protected void paintBackground(Graphics2D g) {
-        g.drawImage(background, 0, 0, getWidth(), getHeight(), this);
+        g.drawImage(background, 0-(int)fugitive.getPosition().x, 0,  this); //i can remove getWidth() and getHeight() from here and I think it is the same = g.drawImage(background, 0-(int)fugitive.getPosition().x, getWidth(), getHieght(), 0,  this);
+        g.drawImage(background, background.getWidth(this), 0, this);
+        g.drawImage(background, background.getWidth(this), 0, this);
+        g.drawImage(background, background.getWidth(this), 0, this);
+        g.drawImage(background, background.getWidth(this), 0, this);
+        g.drawImage(background, background.getWidth(this), 0, this);
+        g.drawImage(ground, 0, 0, getWidth(), getHeight(), this);
+        //Keep drawing background until it covers the whole screen, problem here is it only keeps covering the right of the screen and not the left hand side
     }
 
     @Override
@@ -50,4 +63,14 @@ public class GameView extends UserView implements ActionListener {
         }
     }
 
+    @Override
+    public void preStep(StepEvent stepEvent) {
+        float y = this.getCentre().y;
+        this.setCentre(new Vec2(fugitive.getPosition().x, y));
+    }
+
+    @Override
+    public void postStep(StepEvent stepEvent) {
+
+    }
 }

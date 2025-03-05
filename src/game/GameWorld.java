@@ -1,9 +1,6 @@
 package game;
 
-import city.cs.engine.BoxShape;
-import city.cs.engine.Shape;
-import city.cs.engine.StaticBody;
-import city.cs.engine.World;
+import city.cs.engine.*;
 import org.jbox2d.common.Vec2;
 
 public class GameWorld extends World {
@@ -14,9 +11,10 @@ public class GameWorld extends World {
         //2. populate it with bodies (ex: platforms, collectibles, characters)
 
         //make a ground platform
-        Shape shape = new BoxShape(30, 0.5f);
+        Shape shape = new BoxShape(4000, 0.5f);
         StaticBody ground = new StaticBody(this, shape);
-        ground.setPosition(new Vec2(0f, -11.5f));
+        ground.setPosition(new Vec2(0f, -12.5f));
+        ground.addImage(new BodyImage("data/ground-platform-pink2.png"));
 
         // make a suspended platform
         Shape platformShape = new BoxShape(3, 0.5f);
