@@ -54,6 +54,7 @@ public class GameView extends UserView implements ActionListener, StepListener {
         g.drawString("Credits: "+fugitive.getCredits(), 380, 50);
         g.drawString("Lives: "+fugitive.getLives(), 380, 70);
         g.drawString("Timer: "+timerCounter, 380, 90);
+       // g.drawString("Gems: "+gemCounter, 380, 110);
     }
 
     public void actionPerformed(ActionEvent e) {

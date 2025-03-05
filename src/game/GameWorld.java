@@ -17,9 +17,14 @@ public class GameWorld extends World {
         ground.addImage(new BodyImage("data/ground-platform-pink2.png"));
 
         // make a suspended platform
-        Shape platformShape = new BoxShape(3, 0.5f);
+        Shape platformShape = new PolygonShape(-1.66f,0.27f, 1.78f,0.28f, 1.81f,-0.84f, 1.07f,-1.21f, -0.21f,-1.29f, -1.57f,-1.01f, -1.8f,-0.47f);
         StaticBody platform1 = new StaticBody(this, platformShape);
-        platform1.setPosition(new Vec2(-8, -4f));
+        platform1.setPosition(new Vec2(-8, -9f));
+        platform1.addImage(new BodyImage("data/platform-sci-fi.png", 6));
+
+        //How to make a second platform?
+
+
 
         //make a character (with an overlaid image)
 
@@ -31,7 +36,7 @@ public class GameWorld extends World {
         //make enemy (with an overlaid image)
 
         Enemy enemy = new Enemy(this);
-        enemy.setPosition(new Vec2(1,-5));
+        enemy.setPosition(new Vec2(8,-5));
 
         //make CyberGuard (with an overlaid image)
 
@@ -40,13 +45,13 @@ public class GameWorld extends World {
 
         //make Drone (with an overlaid image)
 
-        Drone drone = new Drone(this);
-        drone.setPosition(new Vec2(7,-5));
+//        Drone drone = new Drone(this);
+//        drone.setPosition(new Vec2(7,-5));
 
         //make CyberBeetle (with an overlaid image)
 
-        CyberBeetle cyberBeetle = new CyberBeetle(this);
-        cyberBeetle.setPosition(new Vec2(7,-5));
+//        CyberBeetle cyberBeetle = new CyberBeetle(this);
+//        cyberBeetle.setPosition(new Vec2(7,-5));
 
         //add Gem
         Gem gem = new Gem(this);

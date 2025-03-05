@@ -4,7 +4,7 @@ import city.cs.engine.*;
 
 public class Fugitive extends Walker {
 
-    private static final Shape fugitiveShape = new BoxShape(1, 2);
+    private static final Shape fugitiveShape = new PolygonShape(-0.64f,1.07f, -0.29f,0.41f, -0.11f,-1.98f, -1.41f,-1.98f, -1.97f,-0.52f, -1.28f,0.9f);
 
     private static final BodyImage fugitiveImage = new BodyImage("data/Cyborg_idle_cut.png", 4);
 
@@ -35,6 +35,9 @@ public class Fugitive extends Walker {
     }
 
     public void decreaseLives() {
-        this.lives = lives=-1;
+        this.lives = --lives;
+        if (lives == -1) {
+            System.exit(0);
+        }
     }
 }
