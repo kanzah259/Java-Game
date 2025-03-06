@@ -2,11 +2,18 @@ package game;
 
 import city.cs.engine.*;
 
-public class Fugitive extends Walker {
+public class Fugitive extends Walker implements StepListener {
 
-    private static final Shape fugitiveShape = new PolygonShape(-0.64f,1.07f, -0.29f,0.41f, -0.11f,-1.98f, -1.41f,-1.98f, -1.97f,-0.52f, -1.28f,0.9f);
+    private static final Shape fugitiveShape = new PolygonShape(-0.42f,1.0f, -0.12f,-1.98f, -1.53f,-2.0f, -1.87f,-0.52f, -1.21f,0.97f);
 
-    private static final BodyImage fugitiveImage = new BodyImage("data/Cyborg_idle_cut.png", 4);
+    private static final BodyImage [] idle = {
+            new BodyImage("data/3 Cyborg/tile000.png", 4),
+            new BodyImage("data/3 Cyborg/tile001.png", 4),
+            new BodyImage("data/3 Cyborg/tile002.png", 4),
+            new BodyImage("data/3 Cyborg/tile003.png", 4),
+};
+
+    private int frameCount, idleCount;
 
     private int credits;
     private int lives;
@@ -15,11 +22,14 @@ public class Fugitive extends Walker {
 
     public Fugitive(World w) { //this won't have any shape attached to it
         super(w, fugitiveShape); //calls methods of parents class
-        addImage(fugitiveImage); //addImage is a method inside body
+        addImage(idle[0]); //addImage is a method inside body
         credits = 0;
         lives = 3;
         gems = 0;
         ammo = 0;
+        w.addStepListener(this);
+        frameCount = 0;
+        idleCount = 0;
     }
 
     public int getCredits() {
@@ -43,19 +53,10 @@ public class Fugitive extends Walker {
 
     public void increaseLives() {
         this.lives++;
-
-    }
-
-    public int getGems() {
-        return gems;
     }
 
     public int getAmmo() {
         return ammo;
-    }
-
-    public void incrementAmmo() {
-        ammo++;
     }
 
     public void setAmmo(int ammo) {
@@ -64,5 +65,19 @@ public class Fugitive extends Walker {
 
     public void setGems(int gems) {
         this.gems = gems;
+    }
+
+    @Override
+    public void preStep(StepEvent stepEvent) {
+        frameCount++;
+        if (frameCount % 15 == 0) {
+            this.removeAllImages();
+            addImage(idle[++idleCount % 4]);
+        }
+    }
+
+    @Override
+    public void postStep(StepEvent stepEvent) {
+
     }
 }

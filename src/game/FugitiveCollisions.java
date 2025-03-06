@@ -22,7 +22,7 @@ public class FugitiveCollisions implements CollisionListener {
             e.getOtherBody().destroy();
         } else if (e.getOtherBody() instanceof Enemy) {
             fugitive.decreaseLives();
-//            e.getOtherBody().destroy();
+            // animate for Cyborg_hurt.png
             fugitive.setFillColor(Color.red);
         } else if (e.getOtherBody() instanceof Ammo) {
             fugitive.setAmmo(fugitive.getAmmo() + 1);
