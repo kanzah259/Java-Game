@@ -36,26 +36,34 @@ public class FugitiveController implements KeyListener {
             fugitive.jump(5); //jump
         } else if (code == KeyEvent.VK_Q) {
             fugitive.jump(10); //double jump
-        } else if (code == KeyEvent.VK_SPACE) {
+        } else if (code == KeyEvent.VK_B) {
             fugitive.removeAllImages();
-            fugitive.addImage(new BodyImage("data/Cyborg_punch.gif", 4));
+            fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));
+        } else if (code == KeyEvent.VK_S) {
+            fugitive.shoot(); //shoot
         }
 
-    }
+        }
 
-    @Override
-    public void keyReleased(KeyEvent e) {
+        @Override
+        public void keyReleased (KeyEvent e){
 
-        int code = e.getKeyCode();
-        // other key commands omitted
-        if (code == KeyEvent.VK_1) {
+            int code = e.getKeyCode();
+            // other key commands omitted
+            if (code == KeyEvent.VK_1) {
+                fugitive.stopWalking();
+            }
             fugitive.stopWalking();
-        }
-        fugitive.stopWalking();
 
-        if (code == KeyEvent.VK_SPACE) {
-            fugitive.removeAllImages();
-            fugitive.addImage(new BodyImage("data/Cyborg_idle_cut.png", 4));
+//            if (code == KeyEvent.VK_B) {
+//                fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));
+//            }
+
+//            if (code == KeyEvent.VK_B) {
+//                fugitive.removeAllImages();
+//                fugitive.addImage(new BodyImage("data/Cyborg_idle_cut.png", 4));
+//            }
         }
     }
-}
+
+

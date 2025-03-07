@@ -1,25 +1,38 @@
 package game;
 
 import city.cs.engine.*;
+import org.jbox2d.common.Vec2;
+
+import java.awt.event.KeyEvent;
 
 public class Fugitive extends Walker implements StepListener {
 
-    private static final Shape fugitiveShape = new PolygonShape(-0.42f,1.0f, -0.12f,-1.98f, -1.53f,-2.0f, -1.87f,-0.52f, -1.21f,0.97f);
+    private static final Shape fugitiveShape = new PolygonShape(-0.42f, 1.0f, -0.12f, -1.98f, -1.53f, -2.0f, -1.87f, -0.52f, -1.21f, 0.97f);
 
-    private static final BodyImage [] idle = {
+    private static final BodyImage[] idle = {
             new BodyImage("data/3 Cyborg/idle0.png", 4),
             new BodyImage("data/3 Cyborg/idle1.png", 4),
             new BodyImage("data/3 Cyborg/idle2.png", 4),
             new BodyImage("data/3 Cyborg/idle3.png", 4),
-};
+    };
 
-    private static final BodyImage [] hurt = {
+    private static final BodyImage[] hurt = {
             new BodyImage("data/3 Cyborg/hurt1.png", 4),
             new BodyImage("data/3 Cyborg/hurt2.png", 4),
     };
 
+    private static final BodyImage[] punch = {
+            new BodyImage("data/3 Cyborg/punch000.png", 4),
+            new BodyImage("data/3 Cyborg/punch001.png", 4),
+            new BodyImage("data/3 Cyborg/punch002.png", 4),
+            new BodyImage("data/3 Cyborg/punch003.png", 4),
+            new BodyImage("data/3 Cyborg/punch004.png", 4),
+            new BodyImage("data/3 Cyborg/punch005.png", 4),
+    }; // when do i punch?
+
     private int frameCount, idleCount;
     private int hurtCount;
+    private int punchCount;
 
     private int credits;
     private int lives;
@@ -30,6 +43,7 @@ public class Fugitive extends Walker implements StepListener {
         super(w, fugitiveShape); //calls methods of parents class
         addImage(idle[0]); //addImage is a method inside body
         addImage(hurt[0]);
+        addImage(punch[0]);
         credits = 0;
         lives = 3;
         gems = 0;
@@ -38,6 +52,7 @@ public class Fugitive extends Walker implements StepListener {
         frameCount = 0;
         idleCount = 0;
         hurtCount = 0;
+        punchCount = 0;
     }
 
     public int getCredits() {
@@ -57,10 +72,8 @@ public class Fugitive extends Walker implements StepListener {
         if (lives == -1) {
             System.exit(0);
         }
-            this.removeAllImages();
-            addImage(hurt[++hurtCount % 2]);
-
-
+        this.removeAllImages();
+        addImage(hurt[++hurtCount % 2]);
     }
 
     public void increaseLives() {
@@ -79,6 +92,15 @@ public class Fugitive extends Walker implements StepListener {
         this.gems = gems;
     }
 
+    public void shoot() {
+        System.out.println("shoot");
+
+        Shape circleShape = new CircleShape(1f);
+        DynamicBody projectile = new DynamicBody(getWorld(), circleShape);
+
+        projectile.setLinearVelocity(new Vec2(-10, 0));
+    }
+
     @Override
     public void preStep(StepEvent stepEvent) {
         frameCount++;
@@ -93,4 +115,15 @@ public class Fugitive extends Walker implements StepListener {
     public void postStep(StepEvent stepEvent) {
 
     }
+
+//    public void keyPressed(KeyEvent k) {
+//        int code = k.getKeyCode();
+//        if (code == KeyEvent.VK_B) {
+//            if (frameCount % 6 == 0) {
+//                this.removeAllImages();
+//                addImage(punch[++punchCount % 6]);
+//            }
+//        }
+//    }
+
 }

@@ -69,6 +69,10 @@ public class GameWorld extends World {
         HealthPack healthPack = new HealthPack(this);
         healthPack.putOn(platform1);
 
+        //add Projectile
+        //Projectile projectile = new Projectile(this);
+
+
     }
 
 
