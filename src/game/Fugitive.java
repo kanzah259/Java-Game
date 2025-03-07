@@ -111,8 +111,9 @@ public class Fugitive extends Walker implements StepListener {
         this.gems = gems;
     }
 
-
     public void shoot() {
+
+        boolean projectileImpact = true;
 
         Shape circleShape = new CircleShape(1f);
         DynamicBody projectile = new DynamicBody(getWorld(), circleShape);
@@ -121,12 +122,12 @@ public class Fugitive extends Walker implements StepListener {
 
             @Override
             public void collide(CollisionEvent collisionEvent) {
-//                if (projectile.intersects()) {
-//                    destroy();
-//                }
+                if (projectileImpact) {
+                    projectile.destroy();
+                }
             }
         });
-        projectile.setPosition(new Vec2(5,-5));
+        projectile.setPosition(new Vec2(5,-5)); //make a turret or saink
 
         projectile.setLinearVelocity(new Vec2(-10, 0));
     }
