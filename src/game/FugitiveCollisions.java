@@ -20,7 +20,7 @@ public class FugitiveCollisions implements CollisionListener {
         } else if (e.getOtherBody() instanceof Potion) {
             fugitive.decreaseLives();
             e.getOtherBody().destroy();
-        } else if (e.getOtherBody() instanceof Enemy || e.getOtherBody() instanceof CyberGuard) {
+        } else if (e.getOtherBody() instanceof Enemy || e.getOtherBody() instanceof CyberGuard || e.getOtherBody() instanceof Drone || e.getOtherBody() instanceof CyberBeetle) {
             fugitive.decreaseLives();
         } else if (e.getOtherBody() instanceof Ammo) {
             fugitive.setAmmo(fugitive.getAmmo() + 1);
