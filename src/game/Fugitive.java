@@ -124,10 +124,10 @@ public class Fugitive extends Walker implements StepListener {
             public void collide(CollisionEvent collisionEvent) {
                 if (projectileImpact) {
                     projectile.destroy();
-                }
+                } projectile.destroy(); //destroy projectile even if no contact
             }
         });
-        projectile.setPosition(new Vec2(5,-5)); //make a turret or saink
+        projectile.setPosition(new Vec2(this.getPosition().x+3, this.getPosition().y));
 
         projectile.setLinearVelocity(new Vec2(-10, 0));
     }
