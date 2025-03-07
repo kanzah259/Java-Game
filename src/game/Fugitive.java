@@ -30,9 +30,19 @@ public class Fugitive extends Walker implements StepListener {
             new BodyImage("data/3 Cyborg/punch005.png", 4),
     }; // when do i punch?
 
+    private static final BodyImage[] death = {
+            new BodyImage("data/3 Cyborg/cyborgDeath000.png", 4),
+            new BodyImage("data/3 Cyborg/cyborgDeath001.png", 4),
+            new BodyImage("data/3 Cyborg/cyborgDeath002.png", 4),
+            new BodyImage("data/3 Cyborg/cyborgDeath003.png", 4),
+            new BodyImage("data/3 Cyborg/cyborgDeath004.png", 4),
+            new BodyImage("data/3 Cyborg/cyborgDeath005.png", 4),
+    };
+
     private int frameCount, idleCount;
     private int hurtCount;
     private int punchCount;
+    private int deathCount;
 
     private int credits;
     private int lives;
@@ -44,6 +54,7 @@ public class Fugitive extends Walker implements StepListener {
         addImage(idle[0]); //addImage is a method inside body
         addImage(hurt[0]);
         addImage(punch[0]);
+        addImage(death[0]);
         credits = 0;
         lives = 3;
         gems = 0;
@@ -53,6 +64,7 @@ public class Fugitive extends Walker implements StepListener {
         idleCount = 0;
         hurtCount = 0;
         punchCount = 0;
+        deathCount = 0;
     }
 
     public int getCredits() {
@@ -69,11 +81,18 @@ public class Fugitive extends Walker implements StepListener {
 
     public void decreaseLives() {
         this.lives = --lives;
+
+        if (lives == 0) {
+            this.removeAllImages();
+            addImage(death[++deathCount % 6]);
+        }
+
         if (lives == -1) {
             System.exit(0);
         }
         this.removeAllImages();
         addImage(hurt[++hurtCount % 2]);
+
     }
 
     public void increaseLives() {
@@ -115,15 +134,5 @@ public class Fugitive extends Walker implements StepListener {
     public void postStep(StepEvent stepEvent) {
 
     }
-
-//    public void keyPressed(KeyEvent k) {
-//        int code = k.getKeyCode();
-//        if (code == KeyEvent.VK_B) {
-//            if (frameCount % 6 == 0) {
-//                this.removeAllImages();
-//                addImage(punch[++punchCount % 6]);
-//            }
-//        }
-//    }
 
 }

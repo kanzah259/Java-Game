@@ -31,6 +31,8 @@ public class Enemy extends Walker implements StepListener {
 
     @Override
     public void preStep(StepEvent stepEvent) {
+        stepEvent.getStep(); //add enemy path here
+
         frameCount++;
         if (frameCount % 15 == 0) {
             this.removeAllImages();
@@ -41,5 +43,5 @@ public class Enemy extends Walker implements StepListener {
         public void postStep (StepEvent stepEvent){
 
         }
-    }
+}
 

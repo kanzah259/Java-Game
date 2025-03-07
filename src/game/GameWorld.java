@@ -22,9 +22,10 @@ public class GameWorld extends World {
         platform1.setPosition(new Vec2(-8, -9f));
         platform1.addImage(new BodyImage("data/platform-sci-fi.png", 6));
 
-        //How to make a second platform?
-
-
+        // another suspended platform
+        StaticBody platform2 = new StaticBody(this, platformShape);
+        platform2.setPosition(new Vec2(-17, -8f));
+        platform2.addImage(new BodyImage("data/platform-sci-fi.png", 6));
 
         //make a character (with an overlaid image)
 
@@ -45,8 +46,8 @@ public class GameWorld extends World {
 
         //make Drone (with an overlaid image)
 
-//        Drone drone = new Drone(this);
-//        drone.setPosition(new Vec2(7,-5));
+        Drone drone = new Drone(this);
+        drone.setPosition(new Vec2(7,-5));
 
         //make CyberBeetle (with an overlaid image)
 
@@ -59,7 +60,7 @@ public class GameWorld extends World {
 
         //add Potion
         Potion potion = new Potion(this);
-        potion.putOn(platform1);
+        potion.putOn(platform2);
 
         //add ammo
         Ammo ammo = new Ammo(this);
@@ -67,14 +68,9 @@ public class GameWorld extends World {
 
         //add Health Pack
         HealthPack healthPack = new HealthPack(this);
-        healthPack.putOn(platform1);
-
-        //add Projectile
-        //Projectile projectile = new Projectile(this);
-
+        healthPack.putOn(platform2);
 
     }
-
 
     public Fugitive getFugitive() {
         return fugitive;
