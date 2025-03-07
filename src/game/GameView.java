@@ -41,16 +41,15 @@ public class GameView extends UserView implements ActionListener, StepListener {
 
     @Override //this will warn you if paintBackground method is actually in the superclass, if it's not then it will throw an error
     protected void paintBackground(Graphics2D g) {
+        int width = background.getWidth(this);
+
         g.drawImage(background, 0-(int)fugitive.getPosition().x, 0,  this); //i can remove getWidth() and getHeight() from here and I think it is the same = g.drawImage(background, 0-(int)fugitive.getPosition().x, getWidth(), getHieght(), 0,  this);
-        g.drawImage(background, background.getWidth(this), 0, this);
-        g.drawImage(background, (2*background.getWidth(this)), 0, this);
-        g.drawImage(background, (3*background.getWidth(this)), 0, this);
-        g.drawImage(background, (4*background.getWidth(this)), 0, this);
-        g.drawImage(background, (background.getWidth(this)), 0, this);
-        g.drawImage(background, (2-background.getWidth(this)), 0, this);
-        g.drawImage(background, (-3*background.getWidth(this)), 0, this);
-        g.drawImage(background, (-4*background.getWidth(this)), 0, this);
-        g.drawImage(ground, 0, 0, getWidth(), getHeight(), this);
+        g.drawImage(background, background.getWidth(this)-(int)fugitive.getPosition().x, 0, this);
+//        g.drawImage(background, (2*background.getWidth(this)), 0, this);
+//        g.drawImage(background, (3*background.getWidth(this)), 0, this);
+//        g.drawImage(background, (4*background.getWidth(this)), 0, this);
+        g.drawImage(background, -1920-(int)fugitive.getPosition().x, 0, this);
+//       awImage(ground, 0, 0, getWidth(), getHeight(), this);
         //Keep drawing background until it covers the whole screen, problem here is it only keeps covering the right of the screen and not the left hand side
     }
 

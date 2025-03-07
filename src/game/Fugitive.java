@@ -116,6 +116,7 @@ public class Fugitive extends Walker implements StepListener {
 
         Shape circleShape = new CircleShape(1f);
         DynamicBody projectile = new DynamicBody(getWorld(), circleShape);
+//        projectile.setPosition(getPosition()) = fugitive.getPosition();
 
         projectile.setLinearVelocity(new Vec2(-10, 0));
     }
