@@ -1,8 +1,11 @@
 package game;
 
 import city.cs.engine.*;
+import org.jbox2d.common.Vec2;
 
-public class Drone extends Walker implements StepListener {
+public class Drone extends Enemy implements StepListener {
+
+    private final int SPEED = 1;
 
     private static final Shape droneShape = new PolygonShape(-0.5f,1.73f, 1.87f,-0.38f, -0.78f,-1.77f, -1.95f,-1.04f, -1.32f,1.55f);
 
@@ -16,6 +19,9 @@ public class Drone extends Walker implements StepListener {
             new BodyImage("data/Drone/drone_idle006.png", 4),
     };
 
+    private float left, right;
+    private final int RANGE = 1;
+
     private int frameCount, idleCount;
 
     public Drone(World w) {
@@ -24,6 +30,8 @@ public class Drone extends Walker implements StepListener {
         w.addStepListener(this);
         frameCount = 0;
         idleCount = 0;
+        startWalking(SPEED);
+        setGravityScale(0);
     }
 
     public Drone(World w, Shape s) {
@@ -33,7 +41,22 @@ public class Drone extends Walker implements StepListener {
     }
 
     @Override
+    public void setPosition(Vec2 position) {
+        super.setPosition(position);
+        left = position.x-RANGE;
+        right = position.x+RANGE;
+    }
+
+    @Override
     public void preStep(StepEvent stepEvent) {
+
+        if (getPosition().x > right){
+            startWalking(-SPEED);
+        }
+        if (getPosition().x < left){
+            startWalking(SPEED);
+        }
+
         frameCount++;
         if (frameCount % 15 == 0) {
             this.removeAllImages();

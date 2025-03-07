@@ -111,18 +111,35 @@ public class Fugitive extends Walker implements StepListener {
         this.gems = gems;
     }
 
+
     public void shoot() {
-        System.out.println("shoot");
 
         Shape circleShape = new CircleShape(1f);
         DynamicBody projectile = new DynamicBody(getWorld(), circleShape);
-//        projectile.setPosition(getPosition()) = fugitive.getPosition();
+
+        projectile.addCollisionListener(new CollisionListener() {
+
+            @Override
+            public void collide(CollisionEvent collisionEvent) {
+//                if (projectile.intersects()) {
+//                    destroy();
+//                }
+            }
+        });
+        projectile.setPosition(new Vec2(5,-5));
 
         projectile.setLinearVelocity(new Vec2(-10, 0));
     }
 
     @Override
+    public void setPosition(Vec2 position) {
+        super.setPosition(position);
+    }
+
+
+    @Override
     public void preStep(StepEvent stepEvent) {
+
         frameCount++;
         if (frameCount % 15 == 0) {
             this.removeAllImages();

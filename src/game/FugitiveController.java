@@ -23,6 +23,15 @@ public class FugitiveController implements KeyListener {
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
         // other key commands omitted
+
+        boolean isPunching = true;
+        if (code == KeyEvent.VK_P) {
+            isPunching = true;
+            fugitive.removeAllImages();
+            fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));
+        }
+
+
         if (code == KeyEvent.VK_A) {
             fugitive.startWalking(-5); //walk left
 //            fugitive.addImage((BodyImage) fugitive.getImages()); How do I flip it horizontally?
@@ -53,7 +62,7 @@ public class FugitiveController implements KeyListener {
             if (code == KeyEvent.VK_1) {
                 fugitive.stopWalking();
             }
-            fugitive.stopWalking();
+//            fugitive.stopWalking();
 
 //            if (code == KeyEvent.VK_B) {
 //                fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));

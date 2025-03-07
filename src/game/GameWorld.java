@@ -37,17 +37,17 @@ public class GameWorld extends World {
         //make enemy (with an overlaid image)
 
         Enemy enemy = new Enemy(this);
-        enemy.setPosition(new Vec2(8,-5));
+        enemy.setPosition(new Vec2(-45,-5));
 
         //make CyberGuard (with an overlaid image)
 
         CyberGuard cyberGuard = new CyberGuard(this);
-        cyberGuard.setPosition(new Vec2(2,-5));
+        cyberGuard.setPosition(new Vec2(-25,-5));
 
         //make Drone (with an overlaid image)
 
         Drone drone = new Drone(this);
-        drone.setPosition(new Vec2(7,5));
+        drone.setPosition(new Vec2(7,7));
 
         //make CyberBeetle (with an overlaid image)
 
@@ -69,6 +69,11 @@ public class GameWorld extends World {
         //add Health Pack
         HealthPack healthPack = new HealthPack(this);
         healthPack.putOn(platform2);
+
+
+        //quick way to add stuff
+        new HealthPack(this).setPosition(new Vec2(-11,-8));
+        new Ammo(this).setPosition(new Vec2(5,-3.5f));
 
     }
 

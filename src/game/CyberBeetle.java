@@ -2,7 +2,7 @@ package game;
 
 import city.cs.engine.*;
 
-public class CyberBeetle extends Walker implements StepListener {
+public class CyberBeetle extends Enemy implements StepListener {
 
     private static final Shape cyberBeetleShape = new PolygonShape(1.73f,1.3f, 1.11f,-1.28f, -0.78f,-1.39f, -0.8f,1.3f);
 
