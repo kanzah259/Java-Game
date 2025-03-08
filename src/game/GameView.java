@@ -25,7 +25,7 @@ public class GameView extends UserView implements ActionListener, StepListener {
         super(world, width, height);
         background = new ImageIcon("data/background_night_city.jpg").getImage();
         ground = new ImageIcon("data/ground-platform-pink2.png").getImage();
-//        this.fugitive = fugitive;
+        this.fugitive = fugitive;
         this.fugitive = world.getFugitive();
         world.addStepListener(this);
 
@@ -34,8 +34,8 @@ public class GameView extends UserView implements ActionListener, StepListener {
         timer.setInitialDelay(100);
         timer.start();
 
-//        gemCounter = 0;
-//        ammoCounter = 0;
+        gemCounter = 0;
+        ammoCounter = 0;
     }
 
 
@@ -43,14 +43,9 @@ public class GameView extends UserView implements ActionListener, StepListener {
     protected void paintBackground(Graphics2D g) {
         int width = background.getWidth(this);
 
-        g.drawImage(background, 0-(int)fugitive.getPosition().x, 0,  this); //i can remove getWidth() and getHeight() from here and I think it is the same = g.drawImage(background, 0-(int)fugitive.getPosition().x, getWidth(), getHieght(), 0,  this);
+        g.drawImage(background, 0-(int)fugitive.getPosition().x, 0,  this);
         g.drawImage(background, background.getWidth(this)-(int)fugitive.getPosition().x, 0, this);
-//        g.drawImage(background, (2*background.getWidth(this)), 0, this);
-//        g.drawImage(background, (3*background.getWidth(this)), 0, this);
-//        g.drawImage(background, (4*background.getWidth(this)), 0, this);
         g.drawImage(background, -1920-(int)fugitive.getPosition().x, 0, this);
-//       awImage(ground, 0, 0, getWidth(), getHeight(), this);
-        //Keep drawing background until it covers the whole screen, problem here is it only keeps covering the right of the screen and not the left hand side
     }
 
     @Override
@@ -62,7 +57,7 @@ public class GameView extends UserView implements ActionListener, StepListener {
         g.drawString("Timer: "+timerCounter, 850, 40);
         g.drawString("Gems: "+gemCounter, 60, 100);
         g.drawString("Ammo: "+fugitive.getAmmo(), 60, 130);
-        g.drawString("Escape the Mega City!", (getWidth()/2), 40 );
+        g.drawString("Escape the Mega City!", (getWidth()/2)-60, 40 );
     }
 
     public void actionPerformed(ActionEvent e) {

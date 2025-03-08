@@ -34,7 +34,6 @@ public class FugitiveController implements KeyListener {
 
         if (code == KeyEvent.VK_A) {
             fugitive.startWalking(-5); //walk left
-//            fugitive.addImage((BodyImage) fugitive.getImages()); How do I flip it horizontally?
         } else if (code == KeyEvent.VK_D) {
             fugitive.startWalking(5); //walk right
         } else if (code == KeyEvent.VK_2) {
@@ -42,26 +41,30 @@ public class FugitiveController implements KeyListener {
         } else if (code == KeyEvent.VK_1) {
             fugitive.startWalking(-10); //run left
         } else if (code == KeyEvent.VK_W) {
-            fugitive.jump(5); //jump
+            fugitive.jump(10); //jump
         } else if (code == KeyEvent.VK_Q) {
-            fugitive.jump(10); //double jump
-        } else if (code == KeyEvent.VK_B) {
+            fugitive.jump(15); //double jump
+        } else if (code == KeyEvent.VK_P) {
             fugitive.removeAllImages();
             fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));
         } else if (code == KeyEvent.VK_S) {
             fugitive.shoot(); //shoot
         }
 
-        }
+    }
 
-        @Override
-        public void keyReleased (KeyEvent e){
+    @Override
+    public void keyReleased(KeyEvent e) {
 
-            int code = e.getKeyCode();
-            // other key commands omitted
-            if (code == KeyEvent.VK_1) {
+        int code = e.getKeyCode();
+        // other key commands omitted
+        if (code == KeyEvent.VK_1) {
+            fugitive.stopWalking();
+            } else if (code == KeyEvent.VK_D) {
                 fugitive.stopWalking();
-            }
+            } else if (code == KeyEvent.VK_A) {
+                fugitive.stopWalking();
+        }
 //            fugitive.stopWalking();
 
 //            if (code == KeyEvent.VK_B) {
@@ -74,5 +77,6 @@ public class FugitiveController implements KeyListener {
 //            }
         }
     }
+
 
 

@@ -20,7 +20,7 @@ public class Drone extends Enemy implements StepListener {
     };
 
     private float left, right;
-    private final int RANGE = 1;
+    private final int RANGE = 8;
 
     private int frameCount, idleCount;
 

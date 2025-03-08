@@ -19,13 +19,19 @@ public class GameWorld extends World {
         // make a suspended platform
         Shape platformShape = new PolygonShape(-1.66f,0.27f, 1.78f,0.28f, 1.81f,-0.84f, 1.07f,-1.21f, -0.21f,-1.29f, -1.57f,-1.01f, -1.8f,-0.47f);
         StaticBody platform1 = new StaticBody(this, platformShape);
-        platform1.setPosition(new Vec2(-8, -9f));
+        platform1.setPosition(new Vec2(10, -9f));
         platform1.addImage(new BodyImage("data/platform-sci-fi.png", 6));
 
         // another suspended platform
-        StaticBody platform2 = new StaticBody(this, platformShape);
-        platform2.setPosition(new Vec2(-17, -8f));
-        platform2.addImage(new BodyImage("data/platform-sci-fi.png", 6));
+
+        Shape portalShape = new PolygonShape(0.068f,0.916f, 0.448f,0.444f, 0.392f,-0.756f, 0.072f,-0.916f, -0.272f,-0.776f, -0.512f,-0.332f, -0.328f,0.864f);
+        StaticBody portal1 = new StaticBody(this, portalShape);
+        portal1.setPosition(new Vec2(-10f, -8));
+        portal1.addImage(new BodyImage("data/portal.png", 6));
+
+//        StaticBody platform2 = new StaticBody(this, platformShape);
+//        platform2.setPosition(new Vec2(18, -8f));
+//        platform2.addImage(new BodyImage("data/platform-sci-fi.png", 6));
 
         //make a character (with an overlaid image)
 
@@ -37,22 +43,38 @@ public class GameWorld extends World {
         //make enemy (with an overlaid image)
 
         Enemy enemy = new Enemy(this);
-        enemy.setPosition(new Vec2(-45,-5));
+        enemy.setPosition(new Vec2(33,-5));
+
+
+        Enemy enemy2 = new Enemy(this);
+        enemy2.setPosition(new Vec2(40,-5));
+
+        if (fugitive.getLives()==1) {
+            enemy2.setPosition(new Vec2(7, -5));
+        }
 
         //make CyberGuard (with an overlaid image)
 
         CyberGuard cyberGuard = new CyberGuard(this);
-        cyberGuard.setPosition(new Vec2(-25,-5));
+        cyberGuard.setPosition(new Vec2(36,-5));
+
+        if (fugitive.getAmmo()==2) {
+            CyberGuard cyberGuard2 = new CyberGuard(this);
+            cyberGuard2.setPosition(new Vec2(19,-5));
+        }
+
+        CyberGuard cyberGuard3 = new CyberGuard(this);
+        cyberGuard3.setPosition(new Vec2(17,-5));
 
         //make Drone (with an overlaid image)
 
         Drone drone = new Drone(this);
-        drone.setPosition(new Vec2(7,7));
+        drone.setPosition(new Vec2(20,7));
 
         //make CyberBeetle (with an overlaid image)
 
         CyberBeetle cyberBeetle = new CyberBeetle(this);
-        cyberBeetle.setPosition(new Vec2(7,-5));
+        cyberBeetle.setPosition(new Vec2(60,-5));
 
         //add Gem
         Gem gem = new Gem(this);
@@ -60,7 +82,7 @@ public class GameWorld extends World {
 
         //add Potion
         Potion potion = new Potion(this);
-        potion.putOn(platform2);
+        potion.putOn(ground);
 
         //add ammo
         Ammo ammo = new Ammo(this);
@@ -68,12 +90,12 @@ public class GameWorld extends World {
 
         //add Health Pack
         HealthPack healthPack = new HealthPack(this);
-        healthPack.putOn(platform2);
+        healthPack.putOn(ground);
 
 
-        //quick way to add stuff
-        new HealthPack(this).setPosition(new Vec2(-11,-8));
-        new Ammo(this).setPosition(new Vec2(5,-3.5f));
+        //add more collectibles
+        new HealthPack(this).setPosition(new Vec2(57,-8));
+        new Ammo(this).setPosition(new Vec2(42,-3.5f));
 
     }
 

@@ -1,8 +1,10 @@
 package game;
 
 import city.cs.engine.*;
+import city.cs.engine.Shape;
 import org.jbox2d.common.Vec2;
 
+import java.awt.*;
 import java.awt.event.KeyEvent;
 
 public class Fugitive extends Walker implements StepListener {
@@ -67,6 +69,7 @@ public class Fugitive extends Walker implements StepListener {
         deathCount = 0;
     }
 
+
     public int getCredits() {
         return credits;
     }
@@ -115,8 +118,9 @@ public class Fugitive extends Walker implements StepListener {
 
         boolean projectileImpact = true;
 
-        Shape circleShape = new CircleShape(1f);
+        Shape circleShape = new CircleShape(0.5f);
         DynamicBody projectile = new DynamicBody(getWorld(), circleShape);
+        projectile.setFillColor(Color.pink);
 
         projectile.addCollisionListener(new CollisionListener() {
 
@@ -127,9 +131,9 @@ public class Fugitive extends Walker implements StepListener {
                 } projectile.destroy(); //destroy projectile even if no contact
             }
         });
-        projectile.setPosition(new Vec2(this.getPosition().x+3, this.getPosition().y));
+        projectile.setPosition(new Vec2(this.getPosition().x+3, this.getPosition().y+3));
 
-        projectile.setLinearVelocity(new Vec2(-10, 0));
+        projectile.setLinearVelocity(new Vec2(10, 0));
     }
 
     @Override

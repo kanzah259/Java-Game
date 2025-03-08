@@ -241,8 +241,8 @@ public class PolygonEditor extends JPanel
      * @param args command line arguments.
      */
     public static void main(String[] args) {
-        String fileName = "data/Ball and Chain Bot/ball_chain_bot_idle000.png";
-        float boxHeight = 4.0f;
+        String fileName = "data/portal.png";
+        float boxHeight = 2.0f;
         int firstCoordIndex = 0;
         if (args.length > 0) {
             try {
