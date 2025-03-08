@@ -30,15 +30,15 @@ public class MouseHandler implements MouseListener {
     @Override
     public void mousePressed(MouseEvent e) {
         //create a round ball object
-//        Shape circleShape = new CircleShape(0.25f);
-//        DynamicBody ball = new DynamicBody(world, circleShape);
-//        ball.setFillColor(Color.BLUE);
+        Shape circleShape = new CircleShape(0.25f);
+        DynamicBody ball = new DynamicBody(world, circleShape);
+        ball.setFillColor(Color.BLUE);
 
-        Shape portalShape = new CircleShape(0.5f);
-        DynamicBody confetti = new DynamicBody(world, portalShape);
-        confetti.setPosition(new Vec2(-0.5f, -0.5f));
-        confetti.addImage(new BodyImage("data/one-confetti.png", 2));
-        confetti.setGravityScale(0);
+//        Shape confettiShape = new CircleShape(0.5f);
+//        DynamicBody confetti = new DynamicBody(world, confettiShape);
+//        confetti.setPosition(new Vec2(-0.5f, -0.5f));
+//        confetti.addImage(new BodyImage("data/one-confetti.png", 2));
+//        confetti.setGravityScale(0);
 
 //get the coordinates of the mouse click - these are in
 //pixels (the location in the window where the click happened)
@@ -48,7 +48,7 @@ public class MouseHandler implements MouseListener {
 //are in meters. So, we transform mouse coordinates into
 //world coordinates using a method provided by the view class:
         Vec2 worldPoint = view.viewToWorld(mousePoint);
-        confetti.setPosition(worldPoint);
+        ball.setPosition(worldPoint);
     }
 
     @Override

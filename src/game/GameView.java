@@ -18,7 +18,7 @@ public class GameView extends UserView implements ActionListener, StepListener {
     private Fugitive fugitive;
 
     private int timerCounter;
-    private int gemCounter;
+//    private int gemCounter;
     private int ammoCounter;
 
     public GameView(GameWorld world, int width, int height, Fugitive fugitive) {
@@ -29,12 +29,12 @@ public class GameView extends UserView implements ActionListener, StepListener {
         this.fugitive = world.getFugitive();
         world.addStepListener(this);
 
-        timerCounter = 1000;
+        timerCounter = 120;
         Timer timer = new Timer(1000, this);
         timer.setInitialDelay(100);
         timer.start();
 
-        gemCounter = 0;
+//        gemCounter = 0;
         ammoCounter = 0;
     }
 
@@ -55,8 +55,8 @@ public class GameView extends UserView implements ActionListener, StepListener {
         g.drawString("Credits: "+fugitive.getCredits(), 60, 40);
         g.drawString("Lives: "+fugitive.getLives(), 60, 70);
         g.drawString("Timer: "+timerCounter, 850, 40);
-        g.drawString("Gems: "+gemCounter, 60, 100);
-        g.drawString("Ammo: "+fugitive.getAmmo(), 60, 130);
+//        g.drawString("Gems: "+gemCounter, 60, 100);
+        g.drawString("Ammo: "+fugitive.getAmmo(), 60, 100);
         g.drawString("Escape the Mega City!", (getWidth()/2)-60, 40 );
     }
 

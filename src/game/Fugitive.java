@@ -74,9 +74,11 @@ public class Fugitive extends Walker implements StepListener {
         return credits;
     }
 
+
     public void setCredits(int credits) {
         this.credits = credits;
     }
+
 
     public int getLives() {
         return lives;
@@ -110,9 +112,9 @@ public class Fugitive extends Walker implements StepListener {
         this.ammo = ammo;
     }
 
-    public void setGems(int gems) {
-        this.gems = gems;
-    }
+//    public void setGems(int gems) {
+//        this.gems = gems;
+//    }
 
     public void shoot() {
 

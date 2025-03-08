@@ -5,7 +5,7 @@ import org.jbox2d.common.Vec2;
 
 public class CyberGuard extends Enemy implements StepListener {
 
-    private final int SPEED = 1;
+    private final int SPEED = 2;
 
     private static final Shape cyberGuardShape = new PolygonShape(-0.42f,0.95f, -0.12f,-0.17f, -0.01f,-1.98f, -1.62f,-1.98f, -1.84f,-0.34f, -1.02f,1.02f);
 

@@ -5,7 +5,7 @@ import org.jbox2d.common.Vec2;
 
 public class CyberBeetle extends Enemy implements StepListener {
 
-    private final int SPEED = 1;
+    private final int SPEED = 2;
 
     private static final Shape cyberBeetleShape = new PolygonShape(1.73f,1.3f, 1.11f,-1.28f, -0.78f,-1.39f, -0.8f,1.3f);
 
@@ -52,7 +52,4 @@ public class CyberBeetle extends Enemy implements StepListener {
 
     }
 
-//    public CyberBeetle(World w, Shape s) {
-//        super(w, s);
-//    } don't need this extra constructor
 }
