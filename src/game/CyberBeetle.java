@@ -1,8 +1,11 @@
 package game;
 
 import city.cs.engine.*;
+import org.jbox2d.common.Vec2;
 
 public class CyberBeetle extends Enemy implements StepListener {
+
+    private final int SPEED = 1;
 
     private static final Shape cyberBeetleShape = new PolygonShape(1.73f,1.3f, 1.11f,-1.28f, -0.78f,-1.39f, -0.8f,1.3f);
 
@@ -16,12 +19,23 @@ public class CyberBeetle extends Enemy implements StepListener {
 
     private int frameCount, idleCount;
 
+    private float left, right;
+    private final int RANGE = 8;
+
     public CyberBeetle(World w) {
         super(w, cyberBeetleShape);
         addImage(cyberBeetleIdle[0]);
         w.addStepListener(this);
         frameCount = 0;
         idleCount = 0;
+        startWalking(SPEED);
+    }
+
+    @Override
+    public void setPosition(Vec2 position) {
+        super.setPosition(position);
+        left = position.x-RANGE;
+        right = position.x+RANGE;
     }
 
     @Override
