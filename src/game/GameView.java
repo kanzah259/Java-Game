@@ -13,6 +13,8 @@ import java.awt.event.ActionListener;
 
 public class GameView extends UserView implements ActionListener, StepListener {
 
+    private Game game;
+
     private Image background, ground;
 
     private Fugitive fugitive;
@@ -21,12 +23,13 @@ public class GameView extends UserView implements ActionListener, StepListener {
 //    private int gemCounter;
     private int ammoCounter;
 
-    public GameView(GameWorld world, int width, int height, Fugitive fugitive) {
+    public GameView(GameLevel world, int width, int height, Fugitive fugitive, Game game) {
         super(world, width, height);
         background = new ImageIcon("data/background_night_city.jpg").getImage();
         ground = new ImageIcon("data/ground-platform-pink2.png").getImage();
         this.fugitive = fugitive;
         this.fugitive = world.getFugitive();
+        this.game = game;
         world.addStepListener(this);
 
         timerCounter = 120;
@@ -41,6 +44,9 @@ public class GameView extends UserView implements ActionListener, StepListener {
 
     @Override //this will warn you if paintBackground method is actually in the superclass, if it's not then it will throw an error
     protected void paintBackground(Graphics2D g) {
+
+        g.drawImage(game.getLevel().getBackground(), -120, 70, 30, 30, this);
+
         int width = background.getWidth(this);
 
         g.drawImage(background, 0-(int)fugitive.getPosition().x, 0,  this);

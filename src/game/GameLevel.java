@@ -1,0 +1,42 @@
+package game;
+
+import city.cs.engine.*;
+import city.cs.engine.Shape;
+import org.jbox2d.common.Vec2;
+
+import java.awt.*;
+
+public abstract class GameLevel extends World {
+
+    private Fugitive fugitive;
+
+    public GameLevel(Game game) {
+        super(); //as we extend from the world so call super constructor
+
+        //make a ground platform
+        Shape shape = new BoxShape(4000, 0.5f);
+        StaticBody ground = new StaticBody(this, shape);
+        ground.setPosition(new Vec2(0f, -12.5f));
+        ground.addImage(new BodyImage("data/ground-platform-pink2.png"));
+
+        //make a character (with an overlaid image)
+
+        fugitive = new Fugitive(this);
+        fugitive.setPosition(new Vec2(4,-5));
+        FugitiveCollisions pickup = new FugitiveCollisions(fugitive, game);
+        fugitive.addCollisionListener(pickup);
+
+        HealthPack healthPack = new HealthPack(this);
+        healthPack.putOn(ground);
+
+    }
+
+            public Fugitive getFugitive() {
+            return fugitive;
+        }
+
+    public abstract boolean isComplete();
+
+    public abstract Image getBackground();
+
+}

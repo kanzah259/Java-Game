@@ -14,11 +14,11 @@ import java.awt.event.MouseListener;
 
 public class MouseHandler implements MouseListener {
 
-    private GameWorld world;
+    private GameLevel level;
     private GameView view;
 
-    public MouseHandler(GameWorld w, GameView v){
-        world = w;
+    public MouseHandler(GameLevel w, GameView v){
+        level = w;
         view = v;
     }
 
@@ -31,7 +31,7 @@ public class MouseHandler implements MouseListener {
     public void mousePressed(MouseEvent e) {
         //create a round ball object
         Shape circleShape = new CircleShape(0.25f);
-        DynamicBody ball = new DynamicBody(world, circleShape);
+        DynamicBody ball = new DynamicBody(level, circleShape);
         ball.setFillColor(Color.BLUE);
 
 //        Shape confettiShape = new CircleShape(0.5f);

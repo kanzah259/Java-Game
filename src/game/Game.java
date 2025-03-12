@@ -16,18 +16,26 @@ import javax.sound.sampled.UnsupportedAudioFileException;
  */
 public class Game {
 
+    private FugitiveController controller;
+
+    private GameView view;
+
+    private GameLevel level;
+
 
     /** Initialise a new Game. */
     public Game() {
 
+
         //1. make an empty game world
-        GameWorld world = new GameWorld();
+       // GameWorld world = new GameWorld();
+        level = new Level1(this);
 
 
         //3. make a view to look into the game world
-        GameView view = new GameView(world, 1000, 600, world.getFugitive());
+        view = new GameView(level, 1000, 600, level.getFugitive(), this);
 
-        FugitiveController controller = new FugitiveController(world.getFugitive());
+        controller = new FugitiveController(level.getFugitive());
         GiveFocus fc = new GiveFocus();
         view.addMouseListener(fc);
         view.addKeyListener(controller);
@@ -35,7 +43,7 @@ public class Game {
         //optional: draw a 1-metre grid over the view
         // view.setGridResolution(1);
 
-        MouseHandler mouseHandler = new MouseHandler(world, view);
+        MouseHandler mouseHandler = new MouseHandler(level, view);
         view.addMouseListener(mouseHandler);
 
         //4. create a Java window (frame) and add the game
@@ -55,10 +63,37 @@ public class Game {
         frame.setVisible(true);
 
         //optional: uncomment this to make a debugging view
-        JFrame debugView = new DebugViewer(world, 500, 500);
+        JFrame debugView = new DebugViewer(level, 500, 500);
 
         // start our game world simulation!
-        world.start();
+        level.start();
+    }
+
+    public void goToNextLevel(){
+        if (level instanceof Level1){
+            level.stop();
+            level = new Level2(this);
+            //level now refer to the new level
+            view.setWorld(level);
+            controller.updateFugitive(level.getFugitive());
+            level.start();
+        }
+        else if (level instanceof Level2){
+            System.out.println("Well done! Game complete.");
+            System.exit(0);
+        }
+    }
+
+    public FugitiveController getController() {
+        return controller;
+    }
+
+    public GameView getView() {
+        return view;
+    }
+
+    public GameLevel getLevel() {
+        return level;
     }
 
     /** Run the game. */

@@ -6,10 +6,13 @@ import city.cs.engine.CollisionListener;
 import java.awt.*;
 
 public class FugitiveCollisions implements CollisionListener {
+
+    private Game game;
     private Fugitive fugitive;
 
-    public FugitiveCollisions(Fugitive fugitive) {
+    public FugitiveCollisions(Fugitive fugitive, Game game) {
         this.fugitive = fugitive;
+        this.game = game;
     }
 
     @Override
@@ -25,6 +28,8 @@ public class FugitiveCollisions implements CollisionListener {
         } else if (e.getOtherBody() instanceof Ammo) {
             fugitive.setAmmo(fugitive.getAmmo() + 1);
             e.getOtherBody().destroy();
+        } else if (e.getOtherBody() instanceof HealthPack) { //change to key or something else
+            game.goToNextLevel();
         } else if (e.getOtherBody() instanceof HealthPack) {
             fugitive.increaseLives();
             e.getOtherBody().destroy();

@@ -76,6 +76,10 @@ public class FugitiveController implements KeyListener {
 //                fugitive.addImage(new BodyImage("data/Cyborg_idle_cut.png", 4));
 //            }
         }
+
+        public void updateFugitive(Fugitive fugitive) {
+        this.fugitive = fugitive;
+        }
     }
 
 
