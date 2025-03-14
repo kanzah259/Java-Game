@@ -25,8 +25,9 @@ public class GameView extends UserView implements ActionListener, StepListener {
 
     public GameView(GameLevel world, int width, int height, Fugitive fugitive, Game game) {
         super(world, width, height);
-        background = new ImageIcon("data/background_night_city.jpg").getImage();
-        ground = new ImageIcon("data/ground-platform-pink2.png").getImage();
+        //background = new ImageIcon("data/background_night_city.jpg").getImage();
+        //background = new ImageIcon("data/backgrounds/sky-bg.jpg").getImage();
+        //ground = new ImageIcon("data/ground-platform-pink2.png").getImage();
         this.fugitive = fugitive;
         this.fugitive = world.getFugitive();
         this.game = game;
@@ -45,13 +46,12 @@ public class GameView extends UserView implements ActionListener, StepListener {
     @Override //this will warn you if paintBackground method is actually in the superclass, if it's not then it will throw an error
     protected void paintBackground(Graphics2D g) {
 
-        g.drawImage(game.getLevel().getBackground(), -120, 70, 30, 30, this);
-
-        int width = background.getWidth(this);
-
-        g.drawImage(background, 0-(int)fugitive.getPosition().x, 0,  this);
-        g.drawImage(background, background.getWidth(this)-(int)fugitive.getPosition().x, 0, this);
-        g.drawImage(background, -1920-(int)fugitive.getPosition().x, 0, this);
+        g.drawImage(game.getLevel().getBackground(), -120, -175, this);
+//        int width = background.getWidth(this);
+//
+//        g.drawImage(background, 0-(int)fugitive.getPosition().x, 0,  this);
+//        g.drawImage(background, background.getWidth(this)-(int)fugitive.getPosition().x, 0, this);
+//        g.drawImage(background, -1920-(int)fugitive.getPosition().x, 0, this);
     }
 
     @Override

@@ -9,7 +9,7 @@ public class Level2 extends GameLevel{
 
     public Level2(Game game) {
         super(game);
-        background = new ImageIcon("data/background_night_city.jpg").getImage();
+        background = new ImageIcon("data/backgrounds/sky-bg.jpg").getImage();
     }
 
     @Override
@@ -21,4 +21,5 @@ public class Level2 extends GameLevel{
     public Image getBackground() {
         return background;
     }
+
 }

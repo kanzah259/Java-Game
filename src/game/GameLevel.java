@@ -17,8 +17,8 @@ public abstract class GameLevel extends World {
         Shape shape = new BoxShape(4000, 0.5f);
         StaticBody ground = new StaticBody(this, shape);
         ground.setPosition(new Vec2(0f, -12.5f));
-        ground.addImage(new BodyImage("data/ground-platform-pink2.png"));
-
+        ground.addImage(new BodyImage("data/grass.png", 20));
+        ground.setClipped(true);
         //make a character (with an overlaid image)
 
         fugitive = new Fugitive(this);
