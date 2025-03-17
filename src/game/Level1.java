@@ -1,21 +1,33 @@
 package game;
 
-import city.cs.engine.BodyImage;
-import city.cs.engine.PolygonShape;
+import city.cs.engine.*;
 import city.cs.engine.Shape;
-import city.cs.engine.StaticBody;
 import org.jbox2d.common.Vec2;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 
 public class Level1 extends GameLevel {
 
     private Image background;
 
+    private SoundClip levelSound;
+
     public Level1(Game game) {
         super(game);
-        background = new ImageIcon("data/background_night_city.jpg").getImage();
+        background = new ImageIcon("data/backgrounds/background_night_city.jpg").getImage();
+        this.levelSound = null;
+        try {
+            levelSound = new SoundClip("data/Sounds/gametheme.wav");   // Open an audio input stream
+            levelSound.loop();                              // Set it to continous playback (looping)
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            //code in here will deal with any errors
+            //that might occur while loading/playing sound
+            System.out.println("Error: " +e);
+        }
 
         // make a suspended platform
         Shape platformShape = new PolygonShape(-1.66f,0.27f, 1.78f,0.28f, 1.81f,-0.84f, 1.07f,-1.21f, -0.21f,-1.29f, -1.57f,-1.01f, -1.8f,-0.47f);
@@ -56,5 +68,12 @@ public class Level1 extends GameLevel {
     @Override
     public Image getBackground() {
         return background;
+    }
+
+
+
+    @Override
+    public SoundClip getLevelSound() {
+        return levelSound;
     }
 }

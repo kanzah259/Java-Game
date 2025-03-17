@@ -22,14 +22,20 @@ public class Game {
 
     private GameLevel level;
 
+    private SoundManager soundManager;
+
+    private ControlPanel panel;
+
 
     /** Initialise a new Game. */
     public Game() {
 
+        soundManager = new SoundManager();
 
         //1. make an empty game world
        // GameWorld world = new GameWorld();
         level = new Level1(this);
+        level.getLevelSound().play();
 
 
         //3. make a view to look into the game world
@@ -39,6 +45,8 @@ public class Game {
         GiveFocus fc = new GiveFocus();
         view.addMouseListener(fc);
         view.addKeyListener(controller);
+
+        panel = new ControlPanel(this);
 
         //optional: draw a 1-metre grid over the view
         // view.setGridResolution(1);
@@ -50,6 +58,7 @@ public class Game {
         //   view to it
         final JFrame frame = new JFrame("City Game");
         frame.add(view);
+        frame.add(panel.getMainPanel(), BorderLayout.SOUTH);
 
         // enable the frame to quit the application
         // when the x button is pressed
@@ -72,6 +81,7 @@ public class Game {
     public void goToNextLevel(){
         if (level instanceof Level1){
             level.stop();
+            ((Level1) level).getLevelSound().stop(); //to stop sound trnasitioning to next level
             level = new Level2(this);
             //level now refer to the new level
             view.setWorld(level);
@@ -100,5 +110,9 @@ public class Game {
     public static void main(String[] args) {
 
         new Game();
+    }
+
+    public SoundManager getSoundManager() {
+        return soundManager;
     }
 }

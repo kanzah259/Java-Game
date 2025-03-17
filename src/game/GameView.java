@@ -46,7 +46,7 @@ public class GameView extends UserView implements ActionListener, StepListener {
     @Override //this will warn you if paintBackground method is actually in the superclass, if it's not then it will throw an error
     protected void paintBackground(Graphics2D g) {
 
-        g.drawImage(game.getLevel().getBackground(), -120, -175, this);
+        g.drawImage(game.getLevel().getBackground(), -120, -90, this);
 //        int width = background.getWidth(this);
 //
 //        g.drawImage(background, 0-(int)fugitive.getPosition().x, 0,  this);

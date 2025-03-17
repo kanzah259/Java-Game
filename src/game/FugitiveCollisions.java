@@ -19,6 +19,7 @@ public class FugitiveCollisions implements CollisionListener {
     public void collide(CollisionEvent e) {
         if (e.getOtherBody() instanceof Gem) {
             fugitive.setCredits(fugitive.getCredits() + 1);
+            game.getSoundManager().getCollectSound().play();
             e.getOtherBody().destroy();
         } else if (e.getOtherBody() instanceof Potion) {
             fugitive.decreaseLives();

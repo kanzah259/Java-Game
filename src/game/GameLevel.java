@@ -39,4 +39,6 @@ public abstract class GameLevel extends World {
 
     public abstract Image getBackground();
 
+    public abstract SoundClip getLevelSound();
+
 }
