@@ -2,6 +2,7 @@ package game;
 
 import city.cs.engine.BodyImage;
 import city.cs.engine.AttachedImage;
+import city.cs.engine.World;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -10,9 +11,11 @@ public class FugitiveController implements KeyListener {
 
     private Fugitive fugitive;
 
+
     public FugitiveController(Fugitive fugitive) {
         this.fugitive = fugitive;
     }
+
 
     @Override
     public void keyTyped(KeyEvent e) {
@@ -48,10 +51,13 @@ public class FugitiveController implements KeyListener {
             fugitive.removeAllImages();
             fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));
         } else if (code == KeyEvent.VK_S) {
-            fugitive.shoot(); //shoot
+            fugitive.shoot();
+            //new Shooting(fugitive.getWorld()); //shoot
         }
 
     }
+
+
 
     @Override
     public void keyReleased(KeyEvent e) {

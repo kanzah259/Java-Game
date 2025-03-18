@@ -14,20 +14,25 @@ public class Level1 extends GameLevel {
 
     private Image background;
 
-    private SoundClip levelSound;
-
-    public Level1(Game game) {
-        super(game);
-        background = new ImageIcon("data/backgrounds/background_night_city.jpg").getImage();
-        this.levelSound = null;
+    private static SoundClip levelSound;
+    static {
         try {
             levelSound = new SoundClip("data/Sounds/gametheme.wav");   // Open an audio input stream
             levelSound.loop();                              // Set it to continous playback (looping)
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             //code in here will deal with any errors
             //that might occur while loading/playing sound
-            System.out.println("Error: " +e);
+            System.out.println("Error: " + e);
         }
+    }
+
+    public Level1(Game game) {
+        super(game);
+        background = new ImageIcon("data/backgrounds/background_night_city.jpg").getImage();
+
+
+
+
 
         // make a suspended platform
         Shape platformShape = new PolygonShape(-1.66f,0.27f, 1.78f,0.28f, 1.81f,-0.84f, 1.07f,-1.21f, -0.21f,-1.29f, -1.57f,-1.01f, -1.8f,-0.47f);

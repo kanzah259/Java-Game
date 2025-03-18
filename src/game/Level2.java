@@ -12,20 +12,23 @@ public class Level2 extends GameLevel{
 
     private Image background;
 
-    private SoundClip levelSound;
+    private static SoundClip levelSound;
 
-    public Level2(Game game) {
-        super(game);
-        background = new ImageIcon("data/backgrounds/sky-bg.jpg").getImage();
-
+    static {
         try {
             levelSound = new SoundClip("data/Sounds/mp3test.mp3");   // Open an audio input stream
             levelSound.loop();                              // Set it to continous playback (looping)
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             //code in here will deal with any errors
             //that might occur while loading/playing sound
-            System.out.println("Error: " +e);
+            System.out.println("Error: " + e);
         }
+    }
+
+    public Level2(Game game) {
+        super(game);
+        background = new ImageIcon("data/backgrounds/sky-bg.jpg").getImage();
+
     }
 
     @Override

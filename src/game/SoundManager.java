@@ -7,10 +7,9 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 import java.io.IOException;
 
 public class SoundManager {
-    private SoundClip collectSound, transitionSound, gameOverSound;
+    private static SoundClip collectSound, transitionSound, gameOverSound;
 
-    public SoundManager() {
-        collectSound = transitionSound = gameOverSound = null;
+    static {
         try {
             collectSound = new SoundClip("data/gametheme.wav");   // Open an audio input stream
             transitionSound = new SoundClip("data/gametheme.wav");   // Open an audio input stream
@@ -19,9 +18,16 @@ public class SoundManager {
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             //code in here will deal with any errors
             //that might occur while loading/playing sound
-            System.out.println("Error: " +e);
+            System.out.println("Error: " + e);
         }
     }
+
+    public SoundManager() {
+        //collectSound = transitionSound = gameOverSound = null;
+
+    }
+
+
 
     public SoundClip getCollectSound() {
         return collectSound;
