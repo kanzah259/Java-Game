@@ -60,6 +60,8 @@ public class Level1 extends GameLevel {
         purplePlatform2.setPosition(new Vec2(35.5f, -0.5f));
         purplePlatform2.addImage(new BodyImage("data/purple-platform.png", 6));
 
+        Gem gem = new Gem(this);
+        gem.setPosition(new Vec2(35, -0.5f));
 
     }
 

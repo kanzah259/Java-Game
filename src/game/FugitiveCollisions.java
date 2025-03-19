@@ -31,6 +31,7 @@ public class FugitiveCollisions implements CollisionListener {
             e.getOtherBody().destroy();
         } else if (e.getOtherBody() instanceof HealthPack) { //change to key or something else
             game.goToNextLevel();
+            game.getSoundManager().getTransitionSound().play();
         } else if (e.getOtherBody() instanceof HealthPack) {
             fugitive.increaseLives();
             e.getOtherBody().destroy();

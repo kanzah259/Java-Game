@@ -11,8 +11,8 @@ public class SoundManager {
 
     static {
         try {
-            collectSound = new SoundClip("data/gametheme.wav");   // Open an audio input stream
-            transitionSound = new SoundClip("data/gametheme.wav");   // Open an audio input stream
+            collectSound = new SoundClip("data/Sounds/gem_collect.wav");   // Open an audio input stream
+            transitionSound = new SoundClip("data/Sounds/shooting-star.wav");   // Open an audio input stream
             gameOverSound = new SoundClip("data/gametheme.wav");   // Open an audio input stream
             //levelSound.loop();                              // Set it to continous playback (looping)
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
@@ -42,5 +42,4 @@ public class SoundManager {
     }
 }
 
-//make sound static for higher marks!!!
 // GUI for higher marks like mute button etc
