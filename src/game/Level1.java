@@ -63,6 +63,12 @@ public class Level1 extends GameLevel {
         Gem gem = new Gem(this);
         gem.setPosition(new Vec2(35, -0.5f));
 
+        Enemy enemy = new Enemy(this);
+        enemy.setPosition(new Vec2(33,-5));
+
+        Enemy enemy2 = new Enemy(this);
+        enemy2.setPosition(new Vec2(55,-5));
+
     }
 
 

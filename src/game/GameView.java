@@ -10,12 +10,16 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.ImageObserver;
+import java.awt.image.ImageProducer;
 
 public class GameView extends UserView implements ActionListener, StepListener {
 
     private Game game;
 
-    private Image background, ground;
+    private Image ground, background;
+
+    private ImageIcon musicIcon;
 
     private Fugitive fugitive;
 
@@ -25,9 +29,10 @@ public class GameView extends UserView implements ActionListener, StepListener {
 
     public GameView(GameLevel world, int width, int height, Fugitive fugitive, Game game) {
         super(world, width, height);
-        //background = new ImageIcon("data/background_night_city.jpg").getImage();
-        //background = new ImageIcon("data/backgrounds/sky-bg.jpg").getImage();
-        //ground = new ImageIcon("data/ground-platform-pink2.png").getImage();
+
+        //musicIcon = new ImageIcon("data/music-icon/music-icon-red.png");
+        //musicIcon.getIconHeight();
+
         this.fugitive = fugitive;
         this.fugitive = world.getFugitive();
         this.game = game;
@@ -64,6 +69,7 @@ public class GameView extends UserView implements ActionListener, StepListener {
 //        g.drawString("Gems: "+gemCounter, 60, 100);
         g.drawString("Ammo: "+fugitive.getAmmo(), 60, 100);
         g.drawString("Escape the Mega City!", (getWidth()/2)-60, 40 );
+        //g.drawImage(musicIcon.getImage(), 70, 30, this);
     }
 
     public void actionPerformed(ActionEvent e) {

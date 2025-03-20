@@ -49,16 +49,16 @@ public class GameWorld extends World {
 
         //make enemy (with an overlaid image)
 
-        Enemy enemy = new Enemy(this);
-        enemy.setPosition(new Vec2(33,-5));
+//        Enemy enemy = new Enemy(this);
+//        enemy.setPosition(new Vec2(33,-5));
+//
+//
+//        Enemy enemy2 = new Enemy(this);
+//        enemy2.setPosition(new Vec2(55,-5));
 
-
-        Enemy enemy2 = new Enemy(this);
-        enemy2.setPosition(new Vec2(55,-5));
-
-        if (fugitive.getLives()==1) {
-            enemy2.setPosition(new Vec2(17, -5));
-        }
+//        if (fugitive.getLives()==1) {
+//            enemy2.setPosition(new Vec2(17, -5));
+//        }
 
         //make CyberGuard (with an overlaid image)
 
