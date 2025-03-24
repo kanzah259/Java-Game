@@ -37,12 +37,20 @@ public class FugitiveController implements KeyListener {
 
         if (code == KeyEvent.VK_A) {
             fugitive.startWalking(-5); //walk left
+            fugitive.setFacingRight(false);
+//            fugitive.removeAllImages();
+//            fugitive.addImage(new BodyImage("data/3 Cyborg/idle0-reverse.png", 4));
         } else if (code == KeyEvent.VK_D) {
             fugitive.startWalking(5); //walk right
+            fugitive.isFacingRight();
         } else if (code == KeyEvent.VK_2) {
             fugitive.startWalking(10); //run right
+            fugitive.isFacingRight();
         } else if (code == KeyEvent.VK_1) {
             fugitive.startWalking(-10); //run left
+            fugitive.setFacingRight(false);
+//            fugitive.removeAllImages();
+//            fugitive.addImage(new BodyImage("data/3 Cyborg/idle0-reverse.png", 4));
         } else if (code == KeyEvent.VK_W) {
             fugitive.jump(10); //jump
         } else if (code == KeyEvent.VK_Q) {

@@ -4,7 +4,7 @@ import city.cs.engine.*;
 import city.cs.engine.Shape;
 import org.jbox2d.common.Vec2;
 
-import javax.swing.JFrame;
+import javax.swing.*;
 
 import java.awt.*;
 import java.io.IOException;
@@ -26,11 +26,14 @@ public class Game {
 
     private ControlPanel panel;
 
+    private HighScoreHandler scoreHandler;
+
 
     /** Initialise a new Game. */
     public Game() {
 
         soundManager = new SoundManager();
+        scoreHandler = new HighScoreHandler("scores.txt");
 
         //1. make an empty game world
        // GameWorld world = new GameWorld();
@@ -90,7 +93,17 @@ public class Game {
         }
         else if (level instanceof Level2){
             System.out.println("Well done! Game complete.");
+            gameOver();
             System.exit(0);
+        }
+    }
+
+    public void gameOver() {
+        String playerName = JOptionPane.showInputDialog("Enter your name: ");
+        try {
+            scoreHandler.writeHighScore(playerName, getLevel().getFugitive().getCredits());
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -114,5 +127,9 @@ public class Game {
 
     public SoundManager getSoundManager() {
         return soundManager;
+    }
+
+    public HighScoreHandler getScoreHandler() {
+        return scoreHandler;
     }
 }

@@ -41,6 +41,8 @@ public class Fugitive extends Walker implements StepListener {
             new BodyImage("data/3 Cyborg/cyborgDeath005.png", 4),
     };
 
+    boolean isFacingRight = true;
+
     private int frameCount, idleCount;
     private int hurtCount;
     private int punchCount;
@@ -120,9 +122,12 @@ public class Fugitive extends Walker implements StepListener {
 
         boolean projectileImpact = true;
 
-        Shape circleShape = new CircleShape(0.5f);
-        DynamicBody projectile = new DynamicBody(getWorld(), circleShape);
+        Shape projectileShape = new CircleShape(0.5f);
+        BodyImage image = new BodyImage("data/shooting/Guns/1_1.png", 2);
+        addImage(image);
+        DynamicBody projectile = new DynamicBody(getWorld(), projectileShape);
         projectile.setFillColor(Color.pink);
+        projectile.setGravityScale(0);
 
         projectile.addCollisionListener(new CollisionListener() {
 
@@ -133,9 +138,9 @@ public class Fugitive extends Walker implements StepListener {
                 } projectile.destroy(); //destroy projectile even if no contact
             }
         });
-        projectile.setPosition(new Vec2(this.getPosition().x+3, this.getPosition().y+3));
-
-        projectile.setLinearVelocity(new Vec2(10, 0));
+        projectile.setPosition(new Vec2(this.getPosition().x+3, this.getPosition().y+0.5f));
+        //projectile.setBullet(true);
+        projectile.setLinearVelocity(new Vec2(15, 0));
     }
 
     @Override
@@ -149,8 +154,14 @@ public class Fugitive extends Walker implements StepListener {
 
         frameCount++;
         if (frameCount % 15 == 0) {
+            if (isFacingRight) {
             this.removeAllImages();
-            addImage(idle[++idleCount % 4]);
+            addImage(idle[++idleCount % 4]); }
+            else if (isFacingRight = false) {
+                AttachedImage sprite = addImage(idle[++idleCount % 4]);
+                sprite.flipHorizontal();
+            }
+
         }
 
     }
@@ -160,4 +171,12 @@ public class Fugitive extends Walker implements StepListener {
 
     }
 
+
+    public boolean isFacingRight() {
+        return isFacingRight;
+    }
+
+    public void setFacingRight(boolean facingRight) {
+        isFacingRight = facingRight;
+    }
 }
