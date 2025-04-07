@@ -1,5 +1,5 @@
 package game;
-
+//tools>generate javadoc - full marks for every single method commented get full marks
 import city.cs.engine.*;
 import city.cs.engine.Shape;
 import org.jbox2d.common.Vec2;
@@ -165,6 +165,7 @@ public class Fugitive extends Walker implements StepListener {
             this.removeAllImages();
             addImage(idle[++idleCount % 4]); }
             else {
+                this.removeAllImages();
                 AttachedImage sprite = addImage(idle[++idleCount % 4]);
                 sprite.flipHorizontal();
             }
@@ -184,6 +185,7 @@ public class Fugitive extends Walker implements StepListener {
     }
 
     public void setFacingRight(boolean facingRight) {
-        isFacingRight = facingRight;
+        //isFacingRight = facingRight;
+        isFacingRight = !isFacingRight ;
     }
 }
