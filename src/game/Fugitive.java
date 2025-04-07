@@ -142,6 +142,12 @@ public class Fugitive extends Walker implements StepListener {
         projectile.setPosition(new Vec2(this.getPosition().x+3, this.getPosition().y+0.5f));
         //projectile.setBullet(true);
         projectile.setLinearVelocity(new Vec2(15, 0));
+        if (!isFacingRight) {
+            projectile.setLinearVelocity(new Vec2(-15, 0));
+            projectile.setPosition(new Vec2(this.getPosition().x-3, this.getPosition().y-0.5f));
+            BodyImage imageFlipped = new BodyImage("data/shooting/1_1-ezgif.com-reverse.png", 2);
+            addImage(imageFlipped);
+        }
     }
 
     @Override
@@ -158,7 +164,7 @@ public class Fugitive extends Walker implements StepListener {
             if (isFacingRight) {
             this.removeAllImages();
             addImage(idle[++idleCount % 4]); }
-            else if (isFacingRight = false) {
+            else {
                 AttachedImage sprite = addImage(idle[++idleCount % 4]);
                 sprite.flipHorizontal();
             }

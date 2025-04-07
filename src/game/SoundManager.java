@@ -35,9 +35,9 @@ public class SoundManager {
         return transitionSound;
     }
 
-    public SoundClip getGameOverSound() {
-        return gameOverSound;
-    }
+//    public SoundClip getGameOverSound() {
+//        return gameOverSound;
+//    }
 }
 
 // GUI for higher marks like mute button etc
