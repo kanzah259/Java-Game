@@ -17,7 +17,7 @@ public class Level1 extends GameLevel {
     private static SoundClip levelSound;
     static {
         try {
-            levelSound = new SoundClip("data/Sounds/gametheme.wav");   // Open an audio input stream
+            levelSound = new SoundClip("data/Sounds/level1.wav");   // Open an audio input stream
             levelSound.loop();                              // Set it to continous playback (looping)
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             //code in here will deal with any errors

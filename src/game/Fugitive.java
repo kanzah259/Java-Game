@@ -6,6 +6,7 @@ import org.jbox2d.common.Vec2;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 
 public class Fugitive extends Walker implements StepListener {
 
@@ -148,6 +149,7 @@ public class Fugitive extends Walker implements StepListener {
             BodyImage imageFlipped = new BodyImage("data/shooting/1_1-ezgif.com-reverse.png", 2);
             addImage(imageFlipped);
         }
+
     }
 
     @Override
