@@ -1,30 +1,7 @@
-I used AI to help debug an issue in my game which a TA tried to help me
-with but could not see the issue. The player's direction
-was not updating correctly when pressing movement keys. Specifically,
-I wanted the fugitive character to always face left when pressing 'A' and
-right when pressing 'D', but instead, pressing 'A' was toggling the
-direction rather than setting it explicitly. To fix this, I described
-the problem in detail and shared relevant code from my Fugitive and
-FugitiveController classes. The AI identified that my setFacingRight()
-method was incorrectly toggling the isFacingRight boolean instead of
-setting it directly. It also pointed out that my 'D' key event handler
-was calling isFacingRight() instead of setFacingRight(true). After
-integrating the suggested fixes—modifying setFacingRight() to directly
-assign values and properly setting the direction in the controller—the
-bug was resolved, and my character's movement worked as intended.
-The AI provided clear explanations, step-by-step fixes, and insights
-into why the issue occurred, making it easy to integrate the changes
-into my project.
-
-Beyond just solving the immediate problem, this experience improved
-my understanding of debugging and logical thinking in programming.
-The AI didn't just give me the answer but explained why my approach was
-incorrect, helping me think critically about how variables should be
-updated in response to user input. It reinforced the importance of setting
-values explicitly rather than relying on toggling and made me more aware
-of how small logical errors can lead to unintended behavior. This kind of
-instant feedback and structured debugging approach has been invaluable, as
-it mirrors real-world programming practices where developers analyze,
-isolate, and fix issues systematically. Rather than just completing my
-assessment, the process deepened my programming knowledge and strengthened
-my ability to troubleshoot similar issues in the future.
+I used AI to fix a bug in my game where a TA could not identify the issue.
+The player’s direction was not updating correctly. Pressing 'A' was toggling
+the direction instead of always facing left. The AI identified that my setFacingRight()
+method was incorrectly flipping the boolean instead of setting it directly. After applying
+the suggested fix, the issue was resolved. This experience helped me better
+understand debugging, logical thinking, and how small mistakes can cause
+unintended behavior.
