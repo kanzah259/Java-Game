@@ -42,10 +42,10 @@ public class FugitiveController implements KeyListener {
 //            fugitive.addImage(new BodyImage("data/3 Cyborg/idle0-reverse.png", 4));
         } else if (code == KeyEvent.VK_D) {
             fugitive.startWalking(5); //walk right
-            fugitive.isFacingRight();
+            fugitive.setFacingRight(true);
         } else if (code == KeyEvent.VK_2) {
             fugitive.startWalking(10); //run right
-            fugitive.isFacingRight();
+            fugitive.setFacingRight(true);
         } else if (code == KeyEvent.VK_1) {
             fugitive.startWalking(-10); //run left
             fugitive.setFacingRight(false);
@@ -55,17 +55,11 @@ public class FugitiveController implements KeyListener {
             fugitive.jump(10); //jump
         } else if (code == KeyEvent.VK_Q) {
             fugitive.jump(15); //double jump
-        } else if (code == KeyEvent.VK_P) {
+        } else if (code == KeyEvent.VK_P) { //remove punching functionality
             fugitive.removeAllImages();
             fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));
         } else if (code == KeyEvent.VK_F) {
             fugitive.shoot();
-            //new Shooting(fugitive.getWorld()); //shoot
-//        } else if (code == KeyEvent.VK_S) {
-//            System.out.println("shooting works");
-//        } else if (code == KeyEvent.VK_L) {
-//            System.out.println("loading works");
-//        }
 
         }
 
@@ -83,16 +77,8 @@ public class FugitiveController implements KeyListener {
             } else if (code == KeyEvent.VK_A) {
                 fugitive.stopWalking();
         }
-//            fugitive.stopWalking();
 
-//            if (code == KeyEvent.VK_B) {
-//                fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));
-//            }
 
-//            if (code == KeyEvent.VK_B) {
-//                fugitive.removeAllImages();
-//                fugitive.addImage(new BodyImage("data/Cyborg_idle_cut.png", 4));
-//            }
         }
 
         public void updateFugitive(Fugitive fugitive) {
