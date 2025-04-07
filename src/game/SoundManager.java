@@ -13,7 +13,7 @@ public class SoundManager {
         try {
             collectSound = new SoundClip("data/Sounds/gem_collect.wav");   // Open an audio input stream
             transitionSound = new SoundClip("data/Sounds/shooting-star.wav");   // Open an audio input stream
-            gameOverSound = new SoundClip("data/Sounds/gametheme.wav");   // Open an audio input stream
+            //gameOverSound = new SoundClip("data/Sounds/gameover.wav");   // Open an audio input stream
             //levelSound.loop();                              // Set it to continous playback (looping)
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
             //code in here will deal with any errors
@@ -26,8 +26,6 @@ public class SoundManager {
         //collectSound = transitionSound = gameOverSound = null;
 
     }
-
-
 
     public SoundClip getCollectSound() {
         return collectSound;

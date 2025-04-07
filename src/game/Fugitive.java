@@ -53,6 +53,7 @@ public class Fugitive extends Walker implements StepListener {
     private int gems;
     private int ammo;
 
+
     public Fugitive(World w) { //this won't have any shape attached to it
         super(w, fugitiveShape); //calls methods of parents class
         addImage(idle[0]); //addImage is a method inside body
