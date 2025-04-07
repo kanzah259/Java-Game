@@ -132,4 +132,5 @@ public class Game {
     public HighScoreHandler getScoreHandler() {
         return scoreHandler;
     }
+
 }

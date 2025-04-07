@@ -69,6 +69,9 @@ public class Level1 extends GameLevel {
         Enemy enemy2 = new Enemy(this);
         enemy2.setPosition(new Vec2(55,-5));
 
+//        Stalker stalker = new Stalker(this);
+//        stalker.setPosition(new Vec2(50,-5));
+
     }
 
 
@@ -88,5 +91,10 @@ public class Level1 extends GameLevel {
     @Override
     public SoundClip getLevelSound() {
         return levelSound;
+    }
+
+    @Override
+    public String getLevelName() {
+        return "Level 1";
     }
 }

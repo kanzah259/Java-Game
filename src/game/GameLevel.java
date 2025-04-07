@@ -44,5 +44,7 @@ public abstract class GameLevel extends World {
 
     public abstract SoundClip getLevelSound();
 
+    public abstract String getLevelName();
+
 
 }

@@ -1,6 +1,7 @@
 package game;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
@@ -45,6 +46,7 @@ public class ControlPanel {
                     panel.add(list);
                     frame.add(panel);
                     frame.setSize(300, 300);
+                    frame.setLocationRelativeTo(null); //i added
                     frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
                     frame.setVisible(true);
                 } catch (IOException ex) {

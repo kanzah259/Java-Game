@@ -58,14 +58,18 @@ public class FugitiveController implements KeyListener {
         } else if (code == KeyEvent.VK_P) {
             fugitive.removeAllImages();
             fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));
-        } else if (code == KeyEvent.VK_S) {
+        } else if (code == KeyEvent.VK_F) {
             fugitive.shoot();
             //new Shooting(fugitive.getWorld()); //shoot
+//        } else if (code == KeyEvent.VK_S) {
+//            System.out.println("shooting works");
+//        } else if (code == KeyEvent.VK_L) {
+//            System.out.println("loading works");
+//        }
+
         }
 
     }
-
-
 
     @Override
     public void keyReleased(KeyEvent e) {
