@@ -110,7 +110,16 @@ public class Game {
             controller.updateFugitive(level.getFugitive());
             level.start();
         }
-        else if (level instanceof Level4){
+        else if (level instanceof Level4) {
+            level.stop();
+            ((Level4) level).getLevelSound().stop();
+            level = new Level5(this);
+
+            view.setWorld(level);
+            controller.updateFugitive(level.getFugitive());
+            level.start();
+        }
+        else if (level instanceof Level5){
             System.out.println("Well done! Game complete.");
             gameOver();
             System.exit(0);
