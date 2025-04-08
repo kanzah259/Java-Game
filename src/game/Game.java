@@ -86,16 +86,27 @@ public class Game {
             level.stop();
             ((Level1) level).getLevelSound().stop(); //to stop sound trnasitioning to next level
             level = new Level2(this);
+
             //level now refer to the new level
             view.setWorld(level);
             controller.updateFugitive(level.getFugitive());
             level.start();
         }
         else if (level instanceof Level2){
+            level.stop();
+            ((Level2) level).getLevelSound().stop();
+            level = new Level3(this);
+
+            view.setWorld(level);
+            controller.updateFugitive(level.getFugitive());
+            level.start();
+        }
+        else if (level instanceof Level3){
             System.out.println("Well done! Game complete.");
             gameOver();
             System.exit(0);
         }
+
     }
 
     public void gameOver() {
