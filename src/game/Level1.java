@@ -61,6 +61,12 @@ public class Level1 extends GameLevel {
         Gem gem = new Gem(this);
         gem.setPosition(new Vec2(35, -0.5f));
 
+        Gem gem2 = new Gem(this);
+        gem2.setPosition(new Vec2(-15, -0.5f));
+
+        Potion potion = new Potion(this);
+        potion.setPosition(new Vec2(23, -0.5f));
+
         Enemy enemy = new Enemy(this);
         enemy.setPosition(new Vec2(33,-5));
 
@@ -74,10 +80,10 @@ public class Level1 extends GameLevel {
         enemy4.setPosition(new Vec2(80,-5));
 
         Enemy enemy5 = new Enemy(this);
-        enemy5.setPosition(new Vec2(-15,-5));
+        enemy5.setPosition(new Vec2(-5,-5));
 
         Enemy enemy6 = new Enemy(this);
-        enemy6.setPosition(new Vec2(15,-5));
+        enemy6.setPosition(new Vec2(40,-5));
 
         Enemy enemy7 = new Enemy(this);
         enemy7.setPosition(new Vec2(90,-5));
