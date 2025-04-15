@@ -30,6 +30,10 @@ public abstract class GameLevel extends World {
         HealthPack healthPack = new HealthPack(this);
         healthPack.putOn(ground);
 
+        Portal portal = new Portal(this);
+        portal.setPosition(new Vec2(100f, -8f));
+        portal.setGravityScale(0);
+
 
 
     }

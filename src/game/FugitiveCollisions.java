@@ -29,7 +29,7 @@ public class FugitiveCollisions implements CollisionListener {
         } else if (e.getOtherBody() instanceof Ammo) {
             fugitive.setAmmo(fugitive.getAmmo() + 1);
             e.getOtherBody().destroy();
-        } else if (e.getOtherBody() instanceof HealthPack) { //change to key collectible or something else
+        } else if (e.getOtherBody() instanceof Portal) { //change to key collectible or something else
             game.goToNextLevel();
             game.getSoundManager().getTransitionSound().play();
         } else if (e.getOtherBody() instanceof HealthPack) {
