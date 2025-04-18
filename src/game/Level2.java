@@ -90,7 +90,6 @@ public class Level2 extends GameLevel{
     }
 
 
-
     @Override
     public boolean isComplete() {
         return false;
@@ -110,6 +109,7 @@ public class Level2 extends GameLevel{
     public String getLevelName() {
         return "Level 2";
     }
+
 
 
 

@@ -27,7 +27,7 @@ public class Level4 extends GameLevel{
 
     public Level4(Game game) {
         super(game);
-        background = new ImageIcon("data/backgrounds/sky-bg.jpg").getImage();
+        background = new ImageIcon("data/backgrounds/bg-4new.jpg").getImage();
     }
 
     @Override
