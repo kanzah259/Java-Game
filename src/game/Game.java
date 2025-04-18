@@ -110,6 +110,8 @@ public class Game {
             view.setFugitive(newFugitive);
             controller.updateFugitive(newFugitive);
 
+            MouseHandler mouseHandler = new MouseHandler(level, view);
+            view.addMouseListener(mouseHandler);
             level.addStepListener(view);
             level.start();
         }
@@ -139,6 +141,8 @@ public class Game {
             view.setFugitive(newFugitive);
             controller.updateFugitive(newFugitive);
 
+            MouseHandler mouseHandler = new MouseHandler(level, view);
+            view.addMouseListener(mouseHandler);
             level.addStepListener(view);
             level.start();
         }
@@ -167,6 +171,8 @@ public class Game {
             view.setFugitive(newFugitive);
             controller.updateFugitive(newFugitive);
 
+            MouseHandler mouseHandler = new MouseHandler(level, view);
+            view.addMouseListener(mouseHandler);
             level.addStepListener(view);
             level.start();
         }
@@ -195,6 +201,8 @@ public class Game {
             view.setFugitive(newFugitive);
             controller.updateFugitive(newFugitive);
 
+            MouseHandler mouseHandler = new MouseHandler(level, view);
+            view.addMouseListener(mouseHandler);
             level.addStepListener(view);
             level.start();
         }

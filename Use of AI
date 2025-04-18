@@ -7,9 +7,9 @@ understand debugging, logical thinking, and how small mistakes can cause
 unintended behavior.
 
 I used AI to resolve null pointer exceptions and collision issues across
-different levels. My camera view implementation was not working for levels
-2-5. It helped me identify and fix problems quickly, providing solutions
-issues like collision listeners not triggering and optimising the camera
-behavior as my player moved. This process improved my problem-solving skills
-and allowed me to learn more about game development techniques, enhancing my coding efficiency
-and understanding.
+different levels. My camera view implementation and mouseHandler was not
+working for levels 2-5. It helped me identify and fix problems quickly,
+providing solutions issues like collision listeners not triggering and
+optimising the camera behavior as my player moved. This process improved
+my problem-solving skills and allowed me to learn more about game development
+techniques, enhancing my coding efficiency and understanding.
