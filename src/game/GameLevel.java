@@ -11,8 +11,12 @@ public abstract class GameLevel extends World {
 
     private Fugitive fugitive;
 
+    protected Game game;
+
+
     public GameLevel(Game game) {
         super(); //as we extend from the world so call super constructor
+        this.game = game;
 
         //make a ground platform
         Shape shape = new BoxShape(4000, 0.5f);
@@ -22,13 +26,10 @@ public abstract class GameLevel extends World {
         ground.setClipped(true);
         //make a character (with an overlaid image)
 
-        fugitive = new Fugitive(this);
-        fugitive.setPosition(new Vec2(4,-5));
-        FugitiveCollisions pickup = new FugitiveCollisions(fugitive, game);
-        fugitive.addCollisionListener(pickup);
-
-        HealthPack healthPack = new HealthPack(this);
-        healthPack.putOn(ground);
+//        fugitive = new Fugitive(this);
+//        fugitive.setPosition(new Vec2(4,-5));
+//        FugitiveCollisions pickup = new FugitiveCollisions(fugitive, game);
+//        fugitive.addCollisionListener(pickup);
 
         Portal portal = new Portal(this);
         portal.setPosition(new Vec2(100f, -8f));
@@ -49,6 +50,15 @@ public abstract class GameLevel extends World {
     public abstract SoundClip getLevelSound();
 
     public abstract String getLevelName();
+
+    public void setFugitive(Fugitive fugitive) {
+        this.fugitive = fugitive;
+    }
+
+    public Game getGame() {
+        return game;
+    }
+
 
 
 }

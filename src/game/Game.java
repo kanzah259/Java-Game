@@ -82,41 +82,120 @@ public class Game {
     }
 
     public void goToNextLevel(){
-        if (level instanceof Level1){
+//        if (level instanceof Level1){
+//            level.stop();
+//            ((Level1) level).getLevelSound().stop(); //to stop sound trnasitioning to next level
+//            level = new Level2(this);
+//
+//            //level now refer to the new level
+//            view.setWorld(level);
+//            level.addStepListener(view);
+//            controller.updateFugitive(level.getFugitive());
+//            level.start();
+//        }
+        if (level instanceof Level1) {
             level.stop();
-            ((Level1) level).getLevelSound().stop(); //to stop sound trnasitioning to next level
+            ((Level1) level).getLevelSound().stop();
             level = new Level2(this);
 
-            //level now refer to the new level
+            // Make a fresh fugitive and position them
+            Fugitive newFugitive = new Fugitive(level);
+            newFugitive.setPosition(new Vec2(0, -9)); // Start position for Level 2
+            level.setFugitive(newFugitive);
+            FugitiveCollisions pickup = new FugitiveCollisions(newFugitive, this);
+            newFugitive.addCollisionListener(pickup);
+
+            // Update view and controller to point to new fugitive
             view.setWorld(level);
-            controller.updateFugitive(level.getFugitive());
+            view.setFugitive(newFugitive);
+            controller.updateFugitive(newFugitive);
+
+            level.addStepListener(view);
             level.start();
         }
+
         else if (level instanceof Level2){
+//            level.stop();
+//            ((Level2) level).getLevelSound().stop();
+//            level = new Level3(this);
+//
+//            view.setWorld(level);
+//            level.addStepListener(view);
+//            controller.updateFugitive(level.getFugitive());
+//            level.start();
             level.stop();
             ((Level2) level).getLevelSound().stop();
             level = new Level3(this);
 
+            // Make a fresh fugitive and position them
+            Fugitive newFugitive = new Fugitive(level);
+            newFugitive.setPosition(new Vec2(0, -9)); // Start position for Level 2
+            level.setFugitive(newFugitive);
+            FugitiveCollisions pickup = new FugitiveCollisions(newFugitive, this);
+            newFugitive.addCollisionListener(pickup);
+
+            // Update view and controller to point to new fugitive
             view.setWorld(level);
-            controller.updateFugitive(level.getFugitive());
+            view.setFugitive(newFugitive);
+            controller.updateFugitive(newFugitive);
+
+            level.addStepListener(view);
             level.start();
         }
         else if (level instanceof Level3) {
+//            level.stop();
+//            ((Level3) level).getLevelSound().stop();
+//            level = new Level4(this);
+//
+//            view.setWorld(level);
+//            level.addStepListener(view);
+//            controller.updateFugitive(level.getFugitive());
+//            level.start();
             level.stop();
             ((Level3) level).getLevelSound().stop();
             level = new Level4(this);
 
+            // Make a fresh fugitive and position them
+            Fugitive newFugitive = new Fugitive(level);
+            newFugitive.setPosition(new Vec2(0, -9)); // Start position for Level 2
+            level.setFugitive(newFugitive);
+            FugitiveCollisions pickup = new FugitiveCollisions(newFugitive, this);
+            newFugitive.addCollisionListener(pickup);
+
+            // Update view and controller to point to new fugitive
             view.setWorld(level);
-            controller.updateFugitive(level.getFugitive());
+            view.setFugitive(newFugitive);
+            controller.updateFugitive(newFugitive);
+
+            level.addStepListener(view);
             level.start();
         }
         else if (level instanceof Level4) {
+//            level.stop();
+//            ((Level4) level).getLevelSound().stop();
+//            level = new Level5(this);
+//
+//            view.setWorld(level);
+//            level.addStepListener(view);
+//            controller.updateFugitive(level.getFugitive());
+//            level.start();
             level.stop();
             ((Level4) level).getLevelSound().stop();
             level = new Level5(this);
 
+            // Make a fresh fugitive and position them
+            Fugitive newFugitive = new Fugitive(level);
+            newFugitive.setPosition(new Vec2(0, -9)); // Start position for Level 2
+            level.setFugitive(newFugitive);
+            FugitiveCollisions pickup = new FugitiveCollisions(newFugitive, this);
+            newFugitive.addCollisionListener(pickup);
+
+            // Update view and controller to point to new fugitive
             view.setWorld(level);
-            controller.updateFugitive(level.getFugitive());
+            view.setFugitive(newFugitive);
+            controller.updateFugitive(newFugitive);
+
+            level.addStepListener(view);
             level.start();
         }
         else if (level instanceof Level5){

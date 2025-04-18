@@ -189,6 +189,5 @@ public class Fugitive extends Walker implements StepListener {
 
     public void setFacingRight(boolean facingRight) {
         isFacingRight = facingRight;
-        //isFacingRight = !isFacingRight ; //olga tried this to fix fugititive not turning right after it turns left
     }
 }

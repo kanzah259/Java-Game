@@ -30,6 +30,12 @@ public class Level1 extends GameLevel {
         super(game);
         background = new ImageIcon("data/backgrounds/background_night_city.jpg").getImage();
 
+        Fugitive fugitive = new Fugitive(this);
+        fugitive.setPosition(new Vec2(4, -5));
+        fugitive.addCollisionListener(new FugitiveCollisions(fugitive, getGame()));
+        setFugitive(fugitive);
+
+
 
         // make a suspended platform
         Shape platformShape = new PolygonShape(-1.66f,0.27f, 1.78f,0.28f, 1.81f,-0.84f, 1.07f,-1.21f, -0.21f,-1.29f, -1.57f,-1.01f, -1.8f,-0.47f);
@@ -37,14 +43,7 @@ public class Level1 extends GameLevel {
         platform1.setPosition(new Vec2(10, -9f));
         platform1.addImage(new BodyImage("data/platform-sci-fi.png", 6));
 
-        //portal to go to next level
 
-//        Shape portalShape = new PolygonShape(0.068f,0.916f, 0.448f,0.444f, 0.392f,-0.756f, 0.072f,-0.916f, -0.272f,-0.776f, -0.512f,-0.332f, -0.328f,0.864f);
-//        StaticBody portal1 = new StaticBody(this, portalShape);
-//        portal1.setPosition(new Vec2(-10f, -8));
-//        portal1.addImage(new BodyImage("data/portal.png", 6));
-
-//        StaticBody portal2 = new StaticBody(this, portalShape);
 
         Shape purplePlatform = new PolygonShape(0.972f,-0.504f, 0.98f,-0.828f, -0.984f,-0.828f, -0.984f,-0.36f, 0.904f,-0.364f);
         StaticBody purplePlatform1 = new StaticBody(this, purplePlatform);
@@ -57,6 +56,9 @@ public class Level1 extends GameLevel {
 
 //        Portal portal = new Portal(this);
 //        portal.setPosition(new Vec2(100f, -5));
+
+        HealthPack healthPack = new HealthPack(this);
+        healthPack.setPosition(new Vec2(-0.5f, -0.5f));
 
         Gem gem = new Gem(this);
         gem.setPosition(new Vec2(35, -0.5f));
