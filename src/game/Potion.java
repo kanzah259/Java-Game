@@ -12,4 +12,7 @@ public class Potion extends DynamicBody {
         super(world, shape);
         addImage(image);
     }
+
+
+
 }

@@ -29,10 +29,17 @@ public class MouseHandler implements MouseListener {
 
     @Override
     public void mousePressed(MouseEvent e) {
-        //create a round ball object
-        Shape circleShape = new CircleShape(0.25f);
-        DynamicBody ball = new DynamicBody(level, circleShape);
-        ball.setFillColor(Color.BLUE);
+
+
+        Shape boxShape = new BoxShape(1.5f,0.5f);
+        StaticBody box = new StaticBody(level, boxShape);
+        box.setFillColor(Color.WHITE);
+
+
+//        Shape circleShape = new CircleShape(0.25f);
+//        DynamicBody ball = new DynamicBody(level, circleShape);
+//        ball.setFillColor(Color.BLUE);
+
 
 //        Shape confettiShape = new CircleShape(0.5f);
 //        DynamicBody confetti = new DynamicBody(world, confettiShape);
@@ -48,7 +55,7 @@ public class MouseHandler implements MouseListener {
 //are in meters. So, we transform mouse coordinates into
 //world coordinates using a method provided by the view class:
         Vec2 worldPoint = view.viewToWorld(mousePoint);
-        ball.setPosition(worldPoint);
+        box.setPosition(worldPoint);
     }
 
     @Override

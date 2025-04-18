@@ -24,6 +24,8 @@ public abstract class GameLevel extends World {
         ground.setPosition(new Vec2(0f, -12.5f));
         ground.addImage(new BodyImage("data/grass.png", 20));
         ground.setClipped(true);
+
+
         //make a character (with an overlaid image)
 
 //        fugitive = new Fugitive(this);
@@ -34,8 +36,6 @@ public abstract class GameLevel extends World {
         Portal portal = new Portal(this);
         portal.setPosition(new Vec2(100f, -8f));
         portal.setGravityScale(0);
-
-
 
     }
 
