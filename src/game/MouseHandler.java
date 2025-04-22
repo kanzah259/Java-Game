@@ -3,7 +3,7 @@ package game;
 import city.cs.engine.*;
 import city.cs.engine.Shape;
 import game.GameView;
-import game.GameWorld;
+
 import org.jbox2d.common.Vec2;
 
 import javax.swing.*;

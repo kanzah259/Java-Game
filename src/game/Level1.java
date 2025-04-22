@@ -40,19 +40,28 @@ public class Level1 extends GameLevel {
         // make a suspended platform
         Shape platformShape = new PolygonShape(-1.66f,0.27f, 1.78f,0.28f, 1.81f,-0.84f, 1.07f,-1.21f, -0.21f,-1.29f, -1.57f,-1.01f, -1.8f,-0.47f);
         StaticBody platform1 = new StaticBody(this, platformShape);
-        platform1.setPosition(new Vec2(10, -9f));
-        platform1.addImage(new BodyImage("data/platform-sci-fi.png", 6));
+        platform1.setPosition(new Vec2(10, -8));
+        platform1.addImage(new BodyImage("data/platforms/platform-sci-fi.png", 6));
 
 
+        Shape redPlatform = new PolygonShape(0.749f,0.114f, 0.771f,-0.126f, 0.377f,-0.229f, -0.771f,-0.217f, -0.834f,-0.08f, -0.811f,0.114f, -0.251f,0.171f, 0.623f,0.171f);
+        StaticBody redPlatform1 = new StaticBody(this, redPlatform);
+        redPlatform1.setPosition(new Vec2(17.5f, -0.8f));
+        redPlatform1.addImage(new BodyImage("data/platforms/red-platform1.png", 6));
 
-        Shape purplePlatform = new PolygonShape(0.972f,-0.504f, 0.98f,-0.828f, -0.984f,-0.828f, -0.984f,-0.36f, 0.904f,-0.364f);
-        StaticBody purplePlatform1 = new StaticBody(this, purplePlatform);
-        purplePlatform1.setPosition(new Vec2(17.5f, -0.5f));
-        purplePlatform1.addImage(new BodyImage("data/purple-platform.png", 6));
+        StaticBody redPlatform2 = new StaticBody(this, redPlatform);
+        redPlatform2.setPosition(new Vec2(31.5f, -0.8f));
+        redPlatform2.addImage(new BodyImage("data/platforms/red-platform1.png", 6));
 
-        StaticBody purplePlatform2 = new StaticBody(this, purplePlatform);
-        purplePlatform2.setPosition(new Vec2(35.5f, -0.5f));
-        purplePlatform2.addImage(new BodyImage("data/purple-platform.png", 6));
+
+//        Shape purplePlatform = new PolygonShape(0.956f,-0.452f, 0.976f,-0.724f, 0.16f,-0.86f, -0.972f,-0.78f, -0.968f,-0.404f, 0.312f,-0.356f, 0.744f,-0.404f);
+//        StaticBody purplePlatform1 = new StaticBody(this, purplePlatform);
+//        purplePlatform1.setPosition(new Vec2(17.5f, -0.5f));
+//        purplePlatform1.addImage(new BodyImage("data/platforms/purple-platform.png", 6));
+//
+//        StaticBody purplePlatform2 = new StaticBody(this, purplePlatform);
+//        purplePlatform2.setPosition(new Vec2(35.5f, -0.5f));
+//        purplePlatform2.addImage(new BodyImage("data/platforms/purple-platform.png", 6));
 
 //        Portal portal = new Portal(this);
 //        portal.setPosition(new Vec2(100f, -5));
@@ -61,7 +70,8 @@ public class Level1 extends GameLevel {
         healthPack.setPosition(new Vec2(-0.5f, -0.5f));
 
         Gem gem = new Gem(this);
-        gem.setPosition(new Vec2(35, -0.5f));
+//        gem.setPosition(new Vec2(35, -0.5f));
+        gem.putOn(redPlatform2);
 
         Gem gem2 = new Gem(this);
         gem2.setPosition(new Vec2(-15, -0.5f));
