@@ -20,7 +20,7 @@ public class CyberBeetle extends Enemy implements StepListener {
     private int frameCount, idleCount;
 
     private float left, right;
-    private final int RANGE = 8;
+    private final int RANGE = 6;
 
     public CyberBeetle(World w) {
         super(w, cyberBeetleShape);

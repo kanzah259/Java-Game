@@ -37,6 +37,7 @@ public class Drone extends Enemy implements StepListener {
     public Drone(World w, Shape s) {
         super(w, s);
         new GhostlyFixture(this, droneShape); //ghostly fixture on drone
+        setGravityScale(0);
     }
 
     @Override
