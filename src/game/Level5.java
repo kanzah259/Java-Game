@@ -36,6 +36,9 @@ public class Level5 extends GameLevel{
         CyberBeetle cyberBeetle = new CyberBeetle(this);
         cyberBeetle.setPosition(new Vec2(0,-5));
 
+        Ammo ammo = new Ammo(this);
+        ammo.setPosition(new Vec2(27,-5));
+
         HealthPack healthPack = new HealthPack(this);
         healthPack.setPosition(new Vec2(13,-5));
 

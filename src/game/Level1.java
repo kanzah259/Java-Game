@@ -70,8 +70,10 @@ public class Level1 extends GameLevel {
         healthPack.setPosition(new Vec2(-0.5f, -0.5f));
 
         Gem gem = new Gem(this);
-//        gem.setPosition(new Vec2(35, -0.5f));
         gem.putOn(redPlatform2);
+
+        Ammo ammo = new Ammo(this);
+        ammo.setPosition(new Vec2(27,-5));
 
         Gem gem2 = new Gem(this);
         gem2.setPosition(new Vec2(-15, -0.5f));

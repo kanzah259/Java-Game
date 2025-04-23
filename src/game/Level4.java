@@ -59,6 +59,9 @@ public class Level4 extends GameLevel{
         Potion potion = new Potion(this);
         potion.putOn(redPlatform3);
 
+        Ammo ammo = new Ammo(this);
+        ammo.setPosition(new Vec2(27,-5));
+
         HealthPack healthPack = new HealthPack(this);
         healthPack.putOn(redPlatform4);
 

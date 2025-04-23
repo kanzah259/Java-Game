@@ -60,7 +60,8 @@ public class FugitiveController implements KeyListener {
             fugitive.addImage(new BodyImage("data/3 Cyborg/punch_gif2.gif", 4));
         } else if (code == KeyEvent.VK_F) {
             fugitive.shoot();
-
+        } else if (code == KeyEvent.VK_L) {
+            fugitive.launcher();
         }
 
     }

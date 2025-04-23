@@ -44,6 +44,9 @@ public class Level3 extends GameLevel{
         Gem gem = new Gem(this);
         gem.putOn(redPlatform1);
 
+        Ammo ammo = new Ammo(this);
+        ammo.setPosition(new Vec2(27,-5));
+
         HealthPack healthPack = new HealthPack(this);
         healthPack.setPosition(new Vec2(60, -5));
 
