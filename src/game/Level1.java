@@ -105,6 +105,7 @@ public class Level1 extends GameLevel {
 //        Stalker stalker = new Stalker(this);
 //        stalker.setPosition(new Vec2(50,-5));
 
+
     }
 
     @Override

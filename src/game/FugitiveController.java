@@ -61,7 +61,10 @@ public class FugitiveController implements KeyListener {
         } else if (code == KeyEvent.VK_F) {
             fugitive.shoot();
         } else if (code == KeyEvent.VK_L) {
-            fugitive.launcher();
+            if (fugitive.getAmmo() > 0) {
+                fugitive.launcher();
+                fugitive.decreaseAmmo();
+            }
         }
 
     }

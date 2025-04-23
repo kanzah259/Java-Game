@@ -130,6 +130,10 @@ public class Fugitive extends Walker implements StepListener {
         return ammo;
     }
 
+    public void decreaseAmmo() {
+        this.ammo = --ammo;
+    }
+
     /**
      * @param ammo The number of ammo the player has
      */
@@ -180,6 +184,8 @@ public class Fugitive extends Walker implements StepListener {
     }
 
     public void launcher() {
+
+
 
         boolean projectileImpact = true;
 

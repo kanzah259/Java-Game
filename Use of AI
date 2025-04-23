@@ -15,3 +15,7 @@ not scaling for levels 2-5 and adjusting the background scaling and positioning
 logic for each level suggested by AI fixed this bug. My problem-solving skills
 and allowed me to learn more about game development techniques, enhancing my
 coding efficiency and understanding.
+
+I used AI to implement shooting logic for a special weapon that only fires
+when ammo is greater than zero, ensuring it can't be used indefinitely like
+the default weapon.
