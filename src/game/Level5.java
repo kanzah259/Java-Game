@@ -9,10 +9,24 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 
+/**
+ *
+ * The Level5 class contains all the features in Level 5 of the game
+ *
+ * @author      Kanzah, Hussain, Kanzah.Hussain@city.ac.uk
+ * @version     1.0
+ * @since       1.0
+ */
 public class Level5 extends GameLevel{
 
+    /**
+     * Background for level 1
+     */
     private Image background;
 
+    /**
+     * Soundclip for level 5 with exception handling
+     */
     private static SoundClip levelSound;
 
     static {
@@ -26,6 +40,11 @@ public class Level5 extends GameLevel{
         }
     }
 
+    /**
+     * Creates the background, platforms, collectibles, and enemies in level 5
+     *
+     * @param game the game which level 5 exists in
+     */
     public Level5(Game game) {
         super(game);
         background = new ImageIcon("data/backgrounds/bg5.jpg").getImage();
@@ -41,9 +60,6 @@ public class Level5 extends GameLevel{
 
         HealthPack healthPack = new HealthPack(this);
         healthPack.setPosition(new Vec2(13,-5));
-
-//        Drone drone = new Drone(this);
-//        drone.setPosition(new Vec2(15,-2));
 
         Gem gem = new Gem(this);
         gem.setPosition(new Vec2(17.5f,-2));
@@ -72,24 +88,38 @@ public class Level5 extends GameLevel{
         Gem gem2 = new Gem(this);
         gem2.setPosition(new Vec2(97,-5));
 
-
     }
 
+    /**
+     * Indicates whether the level is complete or not
+     * <p>
+     * This field is set to true when the level is completed
+     * </p>
+     */
     @Override
     public boolean isComplete() {
         return false;
     }
 
+    /**
+     * @return The background
+     */
     @Override
     public Image getBackground() {
         return background;
     }
 
+    /**
+     * @return The level sound
+     */
     @Override
     public SoundClip getLevelSound() {
         return levelSound;
     }
 
+    /**
+     * @return The level name
+     */
     @Override
     public String getLevelName() {
         return "Level 5";

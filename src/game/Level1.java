@@ -10,10 +10,24 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 
+/**
+ *
+ * The Level1 class contains all the features in Level 1 of the game
+ *
+ * @author      Kanzah, Hussain, Kanzah.Hussain@city.ac.uk
+ * @version     1.0
+ * @since       1.0
+ */
 public class Level1 extends GameLevel {
 
+    /**
+     * Background for level 1
+     */
     private Image background;
 
+    /**
+     * Soundclip for level 1 with exception handling
+     */
     private static SoundClip levelSound;
     static {
         try {
@@ -26,6 +40,11 @@ public class Level1 extends GameLevel {
         }
     }
 
+    /**
+     * Creates the background, platforms, collectibles, and enemies in level 1
+     *
+     * @param game the game which level 1 exists in
+     */
     public Level1(Game game) {
         super(game);
         background = new ImageIcon("data/backgrounds/background_night_city.jpg").getImage();
@@ -34,8 +53,6 @@ public class Level1 extends GameLevel {
         fugitive.setPosition(new Vec2(4, -5));
         fugitive.addCollisionListener(new FugitiveCollisions(fugitive, getGame()));
         setFugitive(fugitive);
-
-
 
         // make a suspended platform
         Shape platformShape = new PolygonShape(-1.66f,0.27f, 1.78f,0.28f, 1.81f,-0.84f, 1.07f,-1.21f, -0.21f,-1.29f, -1.57f,-1.01f, -1.8f,-0.47f);
@@ -52,19 +69,6 @@ public class Level1 extends GameLevel {
         StaticBody redPlatform2 = new StaticBody(this, redPlatform);
         redPlatform2.setPosition(new Vec2(31.5f, -0.8f));
         redPlatform2.addImage(new BodyImage("data/platforms/red-platform1.png", 6));
-
-
-//        Shape purplePlatform = new PolygonShape(0.956f,-0.452f, 0.976f,-0.724f, 0.16f,-0.86f, -0.972f,-0.78f, -0.968f,-0.404f, 0.312f,-0.356f, 0.744f,-0.404f);
-//        StaticBody purplePlatform1 = new StaticBody(this, purplePlatform);
-//        purplePlatform1.setPosition(new Vec2(17.5f, -0.5f));
-//        purplePlatform1.addImage(new BodyImage("data/platforms/purple-platform.png", 6));
-//
-//        StaticBody purplePlatform2 = new StaticBody(this, purplePlatform);
-//        purplePlatform2.setPosition(new Vec2(35.5f, -0.5f));
-//        purplePlatform2.addImage(new BodyImage("data/platforms/purple-platform.png", 6));
-
-//        Portal portal = new Portal(this);
-//        portal.setPosition(new Vec2(100f, -5));
 
         HealthPack healthPack = new HealthPack(this);
         healthPack.setPosition(new Vec2(-0.5f, -0.5f));
@@ -102,27 +106,38 @@ public class Level1 extends GameLevel {
         Enemy enemy7 = new Enemy(this);
         enemy7.setPosition(new Vec2(90,-5));
 
-//        Stalker stalker = new Stalker(this);
-//        stalker.setPosition(new Vec2(50,-5));
-
-
     }
 
+    /**
+     * Indicates whether the level is complete or not
+     * <p>
+     * This field is set to true when the level is completed
+     * </p>
+     */
     @Override
     public boolean isComplete() {
         return false;
     }
 
+    /**
+     * @return The background
+     */
     @Override
     public Image getBackground() {
         return background;
     }
 
+    /**
+     * @return The level sound
+     */
     @Override
     public SoundClip getLevelSound() {
         return levelSound;
     }
 
+    /**
+     * @return The level name
+     */
     @Override
     public String getLevelName() {
         return "Level 1";

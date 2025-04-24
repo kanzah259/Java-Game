@@ -10,10 +10,24 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 
+/**
+ *
+ * The Level3 class contains all the features in Level 3 of the game
+ *
+ * @author      Kanzah, Hussain, Kanzah.Hussain@city.ac.uk
+ * @version     1.0
+ * @since       1.0
+ */
 public class Level3 extends GameLevel{
 
+    /**
+     * Background for level 3
+     */
     private Image background;
 
+    /**
+     * Soundclip for level 3 with exception handling
+     */
     private static SoundClip levelSound;
 
     static {
@@ -27,6 +41,11 @@ public class Level3 extends GameLevel{
         }
     }
 
+    /**
+     * Creates the background, platforms, collectibles, and enemies in level 3
+     *
+     * @param game the game which level 3 exists in
+     */
     public Level3(Game game) {
         super(game);
         background = new ImageIcon("data/backgrounds/bg3.jpg").getImage();
@@ -77,29 +96,40 @@ public class Level3 extends GameLevel{
         Drone drone7 = new Drone(this);
         drone7.setPosition(new Vec2(70, -5));
 
-
     }
 
+    /**
+     * Indicates whether the level is complete or not
+     * <p>
+     * This field is set to true when the level is completed
+     * </p>
+     */
     @Override
     public boolean isComplete() {
         return false;
     }
 
+    /**
+     * @return The background
+     */
     @Override
     public Image getBackground() {
         return background;
     }
 
+    /**
+     * @return The level sound
+     */
     @Override
     public SoundClip getLevelSound() {
         return levelSound;
     }
 
+    /**
+     * @return The level name
+     */
     @Override
     public String getLevelName() {
         return "Level 3";
     }
-
-
-
 }

@@ -10,10 +10,24 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 
+/**
+ *
+ * The Level2 class contains all the features in Level 2 of the game
+ *
+ * @author      Kanzah, Hussain, Kanzah.Hussain@city.ac.uk
+ * @version     1.0
+ * @since       1.0
+ */
 public class Level2 extends GameLevel{
 
+    /**
+     * Background for level 2
+     */
     private Image background;
 
+    /**
+     * Soundclip for level 2 with exception handling
+     */
     private static SoundClip levelSound;
 
     static {
@@ -27,6 +41,11 @@ public class Level2 extends GameLevel{
         }
     }
 
+    /**
+     * Creates the background, platforms, collectibles, and enemies in level 2
+     *
+     * @param game the game which level 2 exists in
+     */
     public Level2(Game game) {
         super(game);
         background = new ImageIcon("data/backgrounds/sky-bg.jpg").getImage();
@@ -51,9 +70,6 @@ public class Level2 extends GameLevel{
         redPlatform5.setPosition(new Vec2(35.5f, -0.7f));
         redPlatform5.addImage(new BodyImage("data/platforms/red-platform1.png", 6));
 
-//        Portal portal = new Portal(this);
-//        portal.setPosition(new Vec2(100f, -5));
-
         HealthPack healthPack = new HealthPack(this);
         healthPack.setPosition(new Vec2(8.2f, -0.5f));
 
@@ -70,9 +86,7 @@ public class Level2 extends GameLevel{
         gem3.putOn(redPlatform4);
 
         Potion potion = new Potion(this);
-        //potion.setPosition(new Vec2(23, -0.5f));
         potion.putOn(redPlatform3);
-
 
         CyberBeetle cyberBeetle = new CyberBeetle(this);
         cyberBeetle.setPosition(new Vec2(-5, -0.5f));
@@ -92,31 +106,40 @@ public class Level2 extends GameLevel{
         CyberBeetle cyberBeetle6 = new CyberBeetle(this);
         cyberBeetle6.setPosition(new Vec2(45, -0.5f));
 
-
     }
 
-
+    /**
+     * Indicates whether the level is complete or not
+     * <p>
+     * This field is set to true when the level is completed
+     * </p>
+     */
     @Override
     public boolean isComplete() {
         return false;
     }
 
+    /**
+     * @return The background
+     */
     @Override
     public Image getBackground() {
         return background;
     }
 
+    /**
+     * @return The level sound
+     */
     @Override
     public SoundClip getLevelSound() {
         return levelSound;
     }
 
+    /**
+     * @return The level name
+     */
     @Override
     public String getLevelName() {
         return "Level 2";
     }
-
-
-
-
 }

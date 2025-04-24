@@ -6,13 +6,32 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ *
+ * The HighScoreHandler class handles the reading and writing of scores of players of the game
+ *
+ * @author      Kanzah, Hussain, Kanzah.Hussain@city.ac.uk
+ * @version     1.0
+ * @since       1.0
+ */
 public class HighScoreHandler {
     private String fileName;
 
+    /**
+     * Constructor for HighScoreHandler
+     *
+     * @param fileName the fileName that is being written and read from
+     */
     public HighScoreHandler(String fileName) {
         this.fileName = fileName;
     }
 
+    /**
+     * Updates the player's score by the given amount.
+     *
+     * @param name the name of the player
+     * @param score the score of the player
+     */
     public void writeHighScore(String name, int score) throws IOException {
         boolean append = true;
         FileWriter writer = null;
@@ -29,6 +48,9 @@ public class HighScoreHandler {
 
 //read from file
 
+    /**
+     * A list that stores the scores of all the players
+     */
 public ArrayList<String> readScores() throws IOException {
     ArrayList<String> scores = new ArrayList<>();
     FileReader fr = null;
@@ -41,10 +63,6 @@ public ArrayList<String> readScores() throws IOException {
         while (line != null) {
             // file is assumed to contain one name, score pair per line
             scores.add(line);
-//            String[] tokens = line.split(",");
-//            String name = tokens[0];
-//            int score = Integer.parseInt(tokens[1]);
-//            System.out.println("Name: " + name + ", Score: " + score);
             line = reader.readLine();
         }
         System.out.println("...done.");

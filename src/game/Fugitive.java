@@ -130,6 +130,9 @@ public class Fugitive extends Walker implements StepListener {
         return ammo;
     }
 
+    /**
+     * Fugitive's ammo decreases
+     */
     public void decreaseAmmo() {
         this.ammo = --ammo;
     }
@@ -167,12 +170,11 @@ public class Fugitive extends Walker implements StepListener {
             public void collide(CollisionEvent collisionEvent) {
                 if (projectileImpact) {
                     projectile.destroy();
-                    collisionEvent.getOtherBody().destroy(); //destroy enemy upon contact
-                } projectile.destroy(); //destroy projectile even if no contact
+                    collisionEvent.getOtherBody().destroy();
+                } projectile.destroy();
             }
         });
         projectile.setPosition(new Vec2(this.getPosition().x+3, this.getPosition().y+0.5f));
-        //projectile.setBullet(true);
         projectile.setLinearVelocity(new Vec2(15, 0));
         if (!isFacingRight) {
             projectile.setLinearVelocity(new Vec2(-15, 0));
@@ -183,9 +185,16 @@ public class Fugitive extends Walker implements StepListener {
 
     }
 
+    /**
+     * Loads a Rocket Launcher weapon and shoots a projectile
+     * <p>
+     * Shoots projectile in direction that Fugitive is facing
+     * If projectile hits another object it destroys it
+     * Projectile itself is destroyed after collision to avoid cluttering the scene
+     * <p>
+     * It is called when the player pressed key 'L' and if ammo is collected during gameplay
+     */
     public void launcher() {
-
-
 
         boolean projectileImpact = true;
 
@@ -202,12 +211,11 @@ public class Fugitive extends Walker implements StepListener {
             public void collide(CollisionEvent collisionEvent) {
                 if (projectileImpact) {
                     projectile.destroy();
-                    collisionEvent.getOtherBody().destroy(); //destroy enemy upon contact
-                } projectile.destroy(); //destroy projectile even if no contact
+                    collisionEvent.getOtherBody().destroy();
+                } projectile.destroy();
             }
         });
         projectile.setPosition(new Vec2(this.getPosition().x+3, this.getPosition().y+0.5f));
-        //projectile.setBullet(true);
         projectile.setLinearVelocity(new Vec2(15, 0));
         if (!isFacingRight) {
             projectile.setLinearVelocity(new Vec2(-15, 0));
@@ -219,7 +227,7 @@ public class Fugitive extends Walker implements StepListener {
     }
 
     /**
-     * @param position sets the position in the world of this body's origin point
+     * @param position sets the position in the world of fugitive's origin point
      */
     @Override
     public void setPosition(Vec2 position) {

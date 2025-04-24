@@ -10,10 +10,24 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 
+/**
+ *
+ * The Level4 class contains all the features in Level 4 of the game
+ *
+ * @author      Kanzah, Hussain, Kanzah.Hussain@city.ac.uk
+ * @version     1.0
+ * @since       1.0
+ */
 public class Level4 extends GameLevel{
 
+    /**
+     * Background for level 4
+     */
     private Image background;
 
+    /**
+     * Soundclip for level 4 with exception handling
+     */
     private static SoundClip levelSound;
 
     static {
@@ -27,6 +41,11 @@ public class Level4 extends GameLevel{
         }
     }
 
+    /**
+     * Creates the background, platforms, collectibles, and enemies in level 4
+     *
+     * @param game the game which level 4 exists in
+     */
     public Level4(Game game) {
         super(game);
         background = new ImageIcon("data/backgrounds/bg-4new.jpg").getImage();
@@ -74,9 +93,6 @@ public class Level4 extends GameLevel{
         CyberGuard cyberGuard2 = new CyberGuard(this);
         cyberGuard2.setPosition(new Vec2(36, -5));
 
-//        CyberGuard cyberGuard3 = new CyberGuard(this);
-//        cyberGuard3.setPosition(new Vec2(41, -5));
-
         Gem gem2 = new Gem(this);
         gem2.setPosition(new Vec2(40, -5));
 
@@ -88,9 +104,6 @@ public class Level4 extends GameLevel{
 
         CyberGuard cyberGuard6 = new CyberGuard(this);
         cyberGuard6.setPosition(new Vec2(79, -5));
-
-//        CyberGuard cyberGuard7 = new CyberGuard(this);
-//        cyberGuard7.setPosition(new Vec2(84, -5));
 
         CyberGuard cyberGuard8 = new CyberGuard(this);
         cyberGuard8.setPosition(new Vec2(95, -5));
@@ -115,21 +128,36 @@ public class Level4 extends GameLevel{
 
     }
 
+    /**
+     * Indicates whether the level is complete or not
+     * <p>
+     * This field is set to true when the level is completed
+     * </p>
+     */
     @Override
     public boolean isComplete() {
         return false;
     }
 
+    /**
+     * @return The background
+     */
     @Override
     public Image getBackground() {
         return background;
     }
 
+    /**
+     * @return The level sound
+     */
     @Override
     public SoundClip getLevelSound() {
         return levelSound;
     }
 
+    /**
+     * @return The level name
+     */
     @Override
     public String getLevelName() {
         return "Level 4";

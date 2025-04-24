@@ -7,58 +7,92 @@ import org.jbox2d.common.Vec2;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ *
+ * The GameLevel class handles the loading of each level and contains features that are implemented across all levels collectively
+ *
+ * @author      Kanzah, Hussain, Kanzah.Hussain@city.ac.uk
+ * @version     1.0
+ * @since       1.0
+ */
 public abstract class GameLevel extends World {
 
+    /**
+     * Makes an instance of Fugitive from Fugitive class
+     */
     private Fugitive fugitive;
 
+    /**
+     * Makes an instance of game field from Game class
+     */
     protected Game game;
 
 
+    /**
+     * Constructs the ground and portal in each level
+     *
+     * @param game the game in which fugitive exists in
+     */
     public GameLevel(Game game) {
         super(); //as we extend from the world so call super constructor
         this.game = game;
 
-        //make a ground platform
+        //makes a ground platform
         Shape shape = new BoxShape(4000, 0.5f);
         StaticBody ground = new StaticBody(this, shape);
         ground.setPosition(new Vec2(0f, -12.5f));
         ground.addImage(new BodyImage("data/grass.png", 20));
         ground.setClipped(true);
 
-
-        //make a character (with an overlaid image)
-
-//        fugitive = new Fugitive(this);
-//        fugitive.setPosition(new Vec2(4,-5));
-//        FugitiveCollisions pickup = new FugitiveCollisions(fugitive, game);
-//        fugitive.addCollisionListener(pickup);
-
+        //makes a portal in each level used to transition to the next level
         Portal portal = new Portal(this);
         portal.setPosition(new Vec2(100f, -8f));
         portal.setGravityScale(0);
-
     }
 
-            public Fugitive getFugitive() {
-            return fugitive;
-        }
+    /**
+     * Receives Fugitive from the Fugitive class
+     */
+    public Fugitive getFugitive() {
+        return fugitive;
+    }
 
+    /**
+     * Makes an abtract boolean that is used in all level classes
+     */
     public abstract boolean isComplete();
 
+    /**
+     * Makes an abstract method to get backgrounds from child classes
+     */
     public abstract Image getBackground();
 
+    /**
+     * Makes an abstract method to get sound clips from all child classes
+     */
     public abstract SoundClip getLevelSound();
 
+    /**
+     * Makes an abstract method to get level names from all child classes
+     */
     public abstract String getLevelName();
 
+    /**
+     * Sets fugitive in each game level
+     *
+     * @param fugitive is set in each level
+     */
     public void setFugitive(Fugitive fugitive) {
         this.fugitive = fugitive;
     }
 
+    /**
+     * Gets the game constructor from the Game class
+     *
+     * @return the game from Game
+     */
     public Game getGame() {
         return game;
     }
-
-
 
 }
