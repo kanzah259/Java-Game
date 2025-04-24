@@ -86,13 +86,6 @@ public class GameView extends UserView implements ActionListener, StepListener {
 
         // Draws the background scaled to fit the entire view
         g.drawImage(backgroundImage, 0, 0, viewWidth, viewHeight, this);
-
-        //g.drawImage(game.getLevel().getBackground(), -120, -90, this);
-        //g.drawImage(game.getLevel().getBackground(), (int) fugitive.getPosition().x, (int) fugitive.getPosition().y, this);
-//        int width = background.getWidth(this);
-//        g.drawImage(background, 0-(int)fugitive.getPosition().x, 0,  this);
-//        g.drawImage(background, background.getWidth(this)-(int)fugitive.getPosition().x, 0, this);
-//        g.drawImage(background, -1920-(int)fugitive.getPosition().x, 0, this);
     }
 
     /**

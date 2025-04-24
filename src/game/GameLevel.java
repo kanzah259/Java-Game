@@ -41,7 +41,9 @@ public abstract class GameLevel extends World {
         Shape shape = new BoxShape(4000, 0.5f);
         StaticBody ground = new StaticBody(this, shape);
         ground.setPosition(new Vec2(0f, -12.5f));
-        ground.addImage(new BodyImage("data/grass.png", 20));
+        for (int i = -4000; i <= 4000; i += 20) { //adds a new ground image every 20 units along the x axis
+            ground.addImage(new BodyImage("data/grass.png", 20)).setOffset(new Vec2(i, 0));
+        }
         ground.setClipped(true);
 
         //makes a portal in each level used to transition to the next level

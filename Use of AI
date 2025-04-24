@@ -18,4 +18,6 @@ coding efficiency and understanding.
 
 I used AI to implement shooting logic for a special weapon that only fires
 when ammo is greater than zero, ensuring it can't be used indefinitely like
-the default weapon.
+the default weapon. AI helped me implement a for loop that added multiple
+ground images side-by-side, effectively tiling them across the long
+platform shape so the ground appeared continuous throughout gameplay.
