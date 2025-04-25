@@ -27,10 +27,6 @@ public class GameView extends UserView implements ActionListener, StepListener {
      */
     private Game game;
 
-    //private Image ground, background;
-
-    //private ImageIcon musicIcon;
-
     /**
      * Makes an instance of Fugitive from Fugitive class
      */
@@ -40,9 +36,6 @@ public class GameView extends UserView implements ActionListener, StepListener {
      * Tracks the time
      */
     private int timerCounter;
-
-
-//    private int ammoCounter;
 
     /**
      * Constructs the view of the game
@@ -66,8 +59,6 @@ public class GameView extends UserView implements ActionListener, StepListener {
         timer.setInitialDelay(100);
         timer.start();
 
-//        gemCounter = 0;
-//        ammoCounter = 0;
     }
 
     /**
@@ -150,7 +141,6 @@ public class GameView extends UserView implements ActionListener, StepListener {
     public void setFugitive(Fugitive fugitive) {
         this.fugitive = fugitive;
     }
-
 }
 
 
