@@ -88,6 +88,13 @@ public class CyberBeetle extends Enemy implements StepListener {
     @Override
     public void preStep(StepEvent stepEvent) {
 
+        if (getPosition().x > right){
+            startWalking(-SPEED);
+        }
+        if (getPosition().x < left){
+            startWalking(SPEED);
+        }
+
         frameCount++;
         if (frameCount % 15 == 0) {
             this.removeAllImages();

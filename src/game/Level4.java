@@ -109,7 +109,7 @@ public class Level4 extends GameLevel{
         cyberGuard8.setPosition(new Vec2(95, -5));
 
         CyberGuard cyberGuard9 = new CyberGuard(this);
-        cyberGuard9.setPosition(new Vec2(50, -5));
+        cyberGuard9.setPosition(new Vec2(55, -5));
 
         CyberGuard cyberGuard10 = new CyberGuard(this);
         cyberGuard10.setPosition(new Vec2(23,-5));

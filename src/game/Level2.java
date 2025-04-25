@@ -70,41 +70,57 @@ public class Level2 extends GameLevel{
         redPlatform5.setPosition(new Vec2(35.5f, -0.7f));
         redPlatform5.addImage(new BodyImage("data/platforms/red-platform1.png", 6));
 
+        StaticBody platform2 = new StaticBody(this, platformShape);
+        platform2.setPosition(new Vec2(49, -5));
+        platform2.addImage(new BodyImage("data/platforms/platform-sci-fi.png", 6));
+
         HealthPack healthPack = new HealthPack(this);
         healthPack.setPosition(new Vec2(8.2f, -0.5f));
 
         Gem gem = new Gem(this);
-        gem.setPosition(new Vec2(35, -0.5f));
+        gem.setPosition(new Vec2(47, -0.5f));
 
         Ammo ammo = new Ammo(this);
-        ammo.setPosition(new Vec2(27,-5));
+        ammo.setPosition(new Vec2(22,-5));
 
         Gem gem2 = new Gem(this);
-        gem2.setPosition(new Vec2(-15, -0.5f));
+        gem2.setPosition(new Vec2(-20, -0.5f));
 
         Gem gem3 = new Gem(this);
         gem3.putOn(redPlatform4);
+
+        Gem gem4 = new Gem(this);
+        gem4.putOn(platform2);
+
+        Ammo ammo2 = new Ammo(this);
+        ammo2.putOn(redPlatform5);
+
+        HealthPack healthPack2 = new HealthPack(this);
+        healthPack2.setPosition(new Vec2(77, -0.5f));
+
+        Potion potion2 = new Potion(this);
+        potion2.setPosition(new Vec2(90, -0.5f));
 
         Potion potion = new Potion(this);
         potion.putOn(redPlatform3);
 
         CyberBeetle cyberBeetle = new CyberBeetle(this);
-        cyberBeetle.setPosition(new Vec2(-5, -0.5f));
+        cyberBeetle.setPosition(new Vec2(-11, -0.5f));
 
         CyberBeetle cyberBeetle2 = new CyberBeetle(this);
-        cyberBeetle2.setPosition(new Vec2(15, -0.5f));
+        cyberBeetle2.setPosition(new Vec2(39, -0.5f));
 
         CyberBeetle cyberBeetle3 = new CyberBeetle(this);
-        cyberBeetle3.setPosition(new Vec2(24, -0.5f));
+        cyberBeetle3.setPosition(new Vec2(53, -0.5f));
 
         CyberBeetle cyberBeetle4 = new CyberBeetle(this);
-        cyberBeetle4.setPosition(new Vec2(32, -0.5f));
+        cyberBeetle4.setPosition(new Vec2(62, -0.5f));
 
         CyberBeetle cyberBeetle5 = new CyberBeetle(this);
-        cyberBeetle5.setPosition(new Vec2(37, -0.5f));
+        cyberBeetle5.setPosition(new Vec2(70, -0.5f));
 
         CyberBeetle cyberBeetle6 = new CyberBeetle(this);
-        cyberBeetle6.setPosition(new Vec2(45, -0.5f));
+        cyberBeetle6.setPosition(new Vec2(83, -0.5f));
 
     }
 

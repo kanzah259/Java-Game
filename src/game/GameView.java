@@ -61,7 +61,7 @@ public class GameView extends UserView implements ActionListener, StepListener {
         this.game = game;
         world.addStepListener(this);
 
-        timerCounter = 350;
+        timerCounter = 600;
         Timer timer = new Timer(1000, this);
         timer.setInitialDelay(100);
         timer.start();
