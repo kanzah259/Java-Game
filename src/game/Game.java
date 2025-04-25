@@ -81,7 +81,7 @@ public class Game {
         view.addMouseListener(mouseHandler);
 
         // creates a Java window (frame) and add the game view to it
-        final JFrame frame = new JFrame("City Game");
+        final JFrame frame = new JFrame("Cyberpunk Fugitive");
         frame.add(view);
         frame.add(panel.getMainPanel(), BorderLayout.SOUTH);
 
@@ -97,7 +97,7 @@ public class Game {
         frame.setVisible(true);
 
         //optional: uncomment this to make a debugging view
-        JFrame debugView = new DebugViewer(level, 500, 500);
+        //JFrame debugView = new DebugViewer(level, 500, 500);
 
         // start our game world simulation!
         level.start();
