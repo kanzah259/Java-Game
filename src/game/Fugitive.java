@@ -278,3 +278,5 @@ public class Fugitive extends Walker implements StepListener {
         isFacingRight = facingRight;
     }
 }
+
+

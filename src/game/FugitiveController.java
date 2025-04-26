@@ -3,9 +3,14 @@ package game;
 import city.cs.engine.BodyImage;
 import city.cs.engine.AttachedImage;
 import city.cs.engine.World;
+import org.jbox2d.common.Vec2;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.io.*;
+import java.sql.SQLOutput;
+
+
 
 /**
  *
@@ -23,6 +28,7 @@ public class FugitiveController implements KeyListener {
      * Makes a fugitive instance from the Fugitive class
      */
     private Fugitive fugitive;
+
 
     /**
      * Connects the FugitiveController with Fugitive
@@ -105,6 +111,7 @@ public class FugitiveController implements KeyListener {
         }
 
         }
+
 
     /**
      *

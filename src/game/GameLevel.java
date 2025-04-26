@@ -96,5 +96,4 @@ public abstract class GameLevel extends World {
     public Game getGame() {
         return game;
     }
-
 }
