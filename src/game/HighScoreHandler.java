@@ -65,6 +65,7 @@ public ArrayList<String> readScores() throws IOException {
             scores.add(line);
             line = reader.readLine();
         }
+
         System.out.println("...done.");
     } finally {
         if (reader != null) {

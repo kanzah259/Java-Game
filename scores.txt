@@ -1,3 +1,2 @@
-Rachel Lee, 1
-BestPlayerEver, 2
-Amigo Delores, 3
+player1,3
+Bert2,4

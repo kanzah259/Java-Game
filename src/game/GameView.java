@@ -37,7 +37,6 @@ public class GameView extends UserView implements ActionListener, StepListener {
      */
     private int timerCounter;
 
-
     /**
      * Constructs the view of the game
      *
